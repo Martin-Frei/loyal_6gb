@@ -71,6 +71,18 @@ Tool: `llama-perplexity`
 
 Aussage: Wie viel „Sprachwissen" geht durch die Kompression verloren?
 
+## IFEval-Teilmenge (Entscheidung 17.12.2026)
+
+Pilot: Loyal braucht ~50–70 s pro Prompt (Reasoning). Voller Satz (541) × 6 Läufe
+wäre 45–65 h. Deshalb **feste Zufalls-Teilmenge: 200 Prompts, Seed 1234**
+(`scripts/make_ifeval_subset.py`, Prüfsumme der Indexliste `9f5626871520`).
+
+- Dieselbe Teilmenge für alle Modelle, beide Profile und die OpenRouter-Referenz
+- Unsicherheit ±2,5 Punkte (prompt-level, bei ~85 %) – erkennt Abstände ab ~5 Punkten
+- Nicht 1:1 mit Herstellerwerten (541 Prompts) vergleichbar – so dokumentieren
+- Ablauf: `scripts/run_ifeval_night.sh A` (Nacht 1), `... B` (Nacht 2),
+  sequenziell, `--parallel 1`, max_gen_toks 16384
+
 ## Stufe 3 – Instruction Following
 
 Tool: lm-evaluation-harness, Task `ifeval`, Backend `local-chat-completions`

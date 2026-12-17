@@ -16,7 +16,7 @@
 #   usage()        – Hilfe ausgeben und beenden
 #   load_env()     – .env einlesen
 #   select_model() – Build-Verzeichnis und Modelldatei setzen
-#   select_profile() – Sampling-Werte setzen
+#   select_profile() – Sampling-Werte setzen (aus scripts/lib_profiles.sh)
 #   main()         – Ablauf steuern, Server starten
 #
 # Abhängigkeiten:
@@ -68,22 +68,9 @@ select_model() {
     fi
 }
 
-select_profile() {
-    local model="$1" profile="$2"
-    case "$profile" in
-        A)  # gleiche Bedingungen: Werte aus .env (Loyal-Empfehlung)
-            S_TEMP="$TEMP"; S_TOP_P="$TOP_P"; S_TOP_K="$TOP_K"
-            S_MIN_P="$MIN_P"; S_PRESENCE="$PRESENCE_PENALTY" ;;
-        B)  # Hersteller-Empfehlung (Thinking Mode), Quellen: Model Cards
-            S_TEMP=1.0; S_TOP_P=0.95; S_TOP_K=20
-            case "$model" in
-                loyal)  S_MIN_P=0;    S_PRESENCE=1.5 ;;
-                bonsai) S_MIN_P=0.05; S_PRESENCE=0.0 ;;
-                qwen)   S_MIN_P=0;    S_PRESENCE=0.0 ;;
-            esac ;;
-        *) usage ;;
-    esac
-}
+# Sampling-Profile A/B kommen aus der gemeinsamen Datei (eine Quelle der Wahrheit)
+# shellcheck source=lib_profiles.sh
+source "$REPO_DIR/scripts/lib_profiles.sh"
 
 main() {
     [[ $# -eq 2 ]] || usage
@@ -91,7 +78,7 @@ main() {
 
     load_env
     select_model "$model"
-    select_profile "$model" "$profile"
+    select_profile "$model" "$profile" || usage
 
     local log_dir="$REPO_DIR/results/raw"
     mkdir -p "$log_dir"

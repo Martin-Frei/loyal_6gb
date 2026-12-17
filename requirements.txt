@@ -13,6 +13,8 @@
 # Modell-Downloads (hf CLI)
 huggingface_hub==2.7.0
 
-# Folgen später:
-# lm-eval        -> IFEval (Stufe 3)
+# IFEval (Stufe 3) über OpenAI-kompatible API – ohne PyTorch
+lm_eval[api,ifeval]==0.4.13
+
+# Folgt später:
 # bfcl-eval      -> Tool Calling (Stufe 4)

@@ -127,12 +127,78 @@ Ergebnis (Einzeltest, kein Benchmark):
 - Antwort flüssig auf Deutsch, Kernaussage (−1/0/+1) korrekt,
   Rest der Erklärung eher vage
 
+## Schritt 8 – Stock-Build & Gegenprobe Patch
+
+```bash
+cd ~/llama.cpp && git worktree add ~/llama.cpp-stock 1f1e6cb26   # 0 Änderungen
+cd ~/llama.cpp-stock && cmake -B build -DGGML_CUDA=ON \
+  -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc -DCMAKE_CUDA_ARCHITECTURES=89
+cmake --build build -j 8 --target llama-server llama-cli llama-bench llama-perplexity
+```
+
+Gegenprobe mit Bonsai 2 27B Q2_0 auf beiden Builds:
+
+| Messung | Stock | Patched |
+|---|---|---|
+| pp512 t/s | 1460,6 ± 8,2 | 1459,9 ± 13,6 |
+| tg128 t/s | 50,8 ± 0,8 | 49,9 ± 0,3 |
+| PPL wikitext-2 | 9,2484 ± 0,0644 | **9,2484 ± 0,0644** |
+
+Ergebnis: Perplexity bitgenau identisch (patched zweimal gemessen: 3:57 und
+3:55 Laufzeit, beide 9,2484), Speed innerhalb der Messstreuung.
+**Der Loyal-Patch verändert Rechnung und Geschwindigkeit fremder Modelle nicht.**
+Damit ist der Vergleich Loyal (patched) vs. andere (stock) fair.
+
+## Schritt 9 – Startskript & API-Test
+
+```bash
+cd /mnt/c/Users/tsinn/VSCode/Repos/loyal_6b && bash scripts/start_server.sh loyal A
+```
+
+Skript wählt Build, Modell und Sampling-Profil (A/B), setzt `--parallel 1`
+und schreibt das Log nach `results/raw/`. Ergebnis: `n_slots = 1`, Server ok.
+
+API-Test aus PowerShell:
+
+```powershell
+curl.exe -s http://localhost:8080/v1/models
+$b = @{model="loyal"; messages=@(@{role="user"; content="Antworte nur mit dem Wort OK."}); max_tokens=2000} | ConvertTo-Json -Depth 5
+$r = Invoke-RestMethod -Uri http://localhost:8080/v1/chat/completions -Method Post -ContentType "application/json" -Body $b
+$r.choices[0].message | Format-List
+```
+
+Ergebnis: Metadaten 26,9 Mrd. Parameter, TQ1_0 1,69 bpw, n_ctx_train 262.144.
+`content` = „OK“, `reasoning_content` getrennt → geeignet für IFEval
+(nur die finale Antwort wird bewertet).
+
+Hinweis `.env`: kein Leerzeichen um `=`; `HF_TOKEN` leer lassen
+(Login über `hf auth login`).
+
+## Schritt 10 – OpenRouter Smoke-Test (Referenz)
+
+```powershell
+$k = (Select-String -Path .env -Pattern '^OPENROUTER_API_KEY=(.*)$').Matches[0].Groups[1].Value.Trim()
+$b = @{model="qwen/qwen3.8-27b"; messages=@(@{role="user"; content="Antworte nur mit dem Wort OK."}); max_tokens=2000; provider=@{quantizations=@("bf16")}; usage=@{include=$true}} | ConvertTo-Json -Depth 5
+$r = Invoke-RestMethod -Uri https://openrouter.ai/api/v1/chat/completions -Method Post -ContentType "application/json" -Headers @{Authorization="Bearer $k"} -Body $b
+```
+
+Ergebnis:
+- BF16-Filter funktioniert, Anbieter: **Crusoe**
+- 61 Prompt- + 39 Completion-Tokens (34 davon Reasoning), Kosten 0,000093 $
+- Effektive Preise: ~0,25 $/M Input, ~2,00 $/M Output
+- `content` = „\n\nOK“ (führende Leerzeilen!), `reasoning` getrennt
+- Beobachtung: Reasoning auf Englisch, Loyal denkt auf Deutsch
+
+Hinweis für IFEval: führende Leerzeilen können strikte Checks beeinflussen →
+strict **und** loose auswerten.
+
 ## Offen
 
 - [x] Build abschließen, Smoke-Test mit `llama-server` (ctx 32768)
-- [ ] Stock-Build `~/llama.cpp-stock` vom selben Commit
-- [ ] Bonsai 2 27B und Qwen 3.8 27B (IQ2_M, Q4_K_M) laden
-- [ ] Gegenprobe Patch-Einfluss mit Bonsai
+- [x] Stock-Build `~/llama.cpp-stock` vom selben Commit
+- [x] Bonsai 2 27B Q2_0 geladen (7,63 GB)
+- [ ] Qwen 3.8 27B IQ2_XXS (8,88 GB, statt IQ2_M: 10,87 GB passt nicht) laden
+- [x] Gegenprobe Patch-Einfluss mit Bonsai: bestanden
 - [ ] Benchmarks gemäß `docs/benchmark_plan.md`
 
 ## Stolpersteine
