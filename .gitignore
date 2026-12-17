@@ -1,0 +1,35 @@
+# --- Secrets / lokale Konfiguration ---
+.env
+!.env.example
+
+# --- Modelle & große Binärdateien (liegen in WSL ~/models) ---
+*.gguf
+*.safetensors
+*.bin
+models/
+
+# --- llama.cpp Build (liegt in WSL ~/llama.cpp) ---
+llama.cpp/
+build/
+
+# --- Rohdaten der Benchmarks (Zusammenfassungen werden committed) ---
+results/raw/
+*.log
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Benchmark-Repos (werden geklont, nicht committed) ---
+third_party/
+
+# --- Editor / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
