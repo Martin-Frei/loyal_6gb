@@ -2,3 +2,8 @@ modell,datei,sha256,llama_build,lauf,setting,metrik,wert,fehler,datum
 Loyal 6GB,loyal-6gb.gguf,OK (SHA256SUMS),patched b12886 1f1e6cb26,-,llama-bench ngl99 fa1 r5,pp512 t/s,775.68,5.37,2026-12-17
 Loyal 6GB,loyal-6gb.gguf,OK (SHA256SUMS),patched b12886 1f1e6cb26,-,llama-bench ngl99 fa1 r5,tg128 t/s,37.39,0.28,2026-12-17
 Loyal 6GB,loyal-6gb.gguf,OK (SHA256SUMS),patched b12886 1f1e6cb26,-,wikitext-2 test c512 fa on,PPL,10.3274,0.07485,2026-12-17
+Bonsai 2 27B,Ternary-Bonsai-2-27B-Q2_0.gguf,OK (hf xet),stock b12886 1f1e6cb26,-,llama-bench ngl99 fa1 r5,pp512 t/s,1460.58,8.20,2026-12-17
+Bonsai 2 27B,Ternary-Bonsai-2-27B-Q2_0.gguf,OK (hf xet),stock b12886 1f1e6cb26,-,llama-bench ngl99 fa1 r5,tg128 t/s,50.76,0.75,2026-12-17
+Bonsai 2 27B,Ternary-Bonsai-2-27B-Q2_0.gguf,OK (hf xet),stock b12886 1f1e6cb26,-,wikitext-2 test c512 fa on,PPL,9.2484,0.06442,2026-12-17
+Bonsai 2 27B,Ternary-Bonsai-2-27B-Q2_0.gguf,OK (hf xet),patched b12886 1f1e6cb26,Gegenprobe,llama-bench ngl99 fa1 r5,pp512 t/s,1459.91,13.59,2026-12-17
+Bonsai 2 27B,Ternary-Bonsai-2-27B-Q2_0.gguf,OK (hf xet),patched b12886 1f1e6cb26,Gegenprobe,llama-bench ngl99 fa1 r5,tg128 t/s,49.92,0.30,2026-12-17

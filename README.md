@@ -22,14 +22,18 @@ Quellen:
 
 ## Kandidaten
 
-| # | Modell | Typ | Größe | Runtime |
-|---|--------|-----|-------|---------|
-| 1 | Loyal 6GB | ternär (TQ1_0) | 6,16 GB | gepatchter llama.cpp |
-| 2 | Ternary Bonsai 2 27B | ternär | tbd | llama.cpp |
-| 3 | Qwen 3.8 27B IQ2_M | 2-Bit Standard | ~9 GB | llama.cpp |
-| 4 | Qwen 3.8 27B Q4_K_M | 4-Bit Referenz | ~16 GB | llama.cpp, teilw. CPU |
+| # | Modell | Typ | Größe | Wo | Speed | PPL | IFEval/BFCL |
+|---|--------|-----|-------|----|-------|-----|-------------|
+| 1 | Loyal 6GB | ternär (TQ1_0) | 6,16 GB | lokal, patched llama.cpp | ✓ | ✓ | ✓ |
+| 2 | Ternary Bonsai 2 27B Q2_0 | ternär (2-Bit-Slots) | 7,63 GB | lokal, stock llama.cpp | ✓ | ✓ | ✓ |
+| 3 | Qwen 3.8 27B IQ2_XXS (bartowski) | 2-Bit Standard | 8,88 GB | lokal, stock llama.cpp | ✓ | ✓ | ✓ |
+| 4 | Qwen 3.8 27B Original | volle Präzision | – | OpenRouter (Referenz) | – | – | ✓ |
 
-Modell 4 nur für Qualität, Speed nicht vergleichbar (Offload in RAM).
+Hinweise:
+- IQ2_XXS statt IQ2_M: IQ2_M (10,87 GB) passt nicht vollständig in ~11 GB freien VRAM.
+- Q4_K_M gestrichen: Referenz übernimmt das Originalmodell über OpenRouter.
+- Gegenprobe bestanden: Der Loyal-Patch verändert fremde Modelle nicht
+  (Bonsai PPL bitgenau gleich auf stock und patched).
 
 ## Projektstruktur
 
@@ -69,7 +73,11 @@ Details: `docs/setup_log.md`
 - [x] llama.cpp auf Base-Commit, Patch angewendet
 - [x] llama.cpp bauen: gepatcht (`~/llama.cpp`) + Stock (`~/llama.cpp-stock`)
 - [x] Smoke-Test Loyal (35,6 tk/s)
-- [ ] Bonsai 2 27B Q2_0 + Qwen 3.8 27B laden
-- [ ] Gegenprobe Patch-Einfluss
+- [x] Bonsai 2 27B Q2_0: Speed + PPL
+- [x] Gegenprobe Patch-Einfluss: bestanden
+- [ ] Qwen 3.8 27B IQ2_XXS laden, Speed + PPL
+- [ ] lm-eval installieren, IFEval (Lauf A/B)
+- [ ] OpenRouter-Pilot (Referenz)
+- [ ] BFCL
 - [ ] Erster Smoke-Test (llama-server)
 - [ ] Benchmarks (siehe `docs/benchmark_plan.md`)
