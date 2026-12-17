@@ -5,5 +5,20 @@ Loyal 6GB,loyal-6gb.gguf,OK (SHA256SUMS),patched b12886 1f1e6cb26,-,wikitext-2 t
 Bonsai 2 27B,Ternary-Bonsai-2-27B-Q2_0.gguf,OK (hf xet),stock b12886 1f1e6cb26,-,llama-bench ngl99 fa1 r5,pp512 t/s,1460.58,8.20,2026-12-17
 Bonsai 2 27B,Ternary-Bonsai-2-27B-Q2_0.gguf,OK (hf xet),stock b12886 1f1e6cb26,-,llama-bench ngl99 fa1 r5,tg128 t/s,50.76,0.75,2026-12-17
 Bonsai 2 27B,Ternary-Bonsai-2-27B-Q2_0.gguf,OK (hf xet),stock b12886 1f1e6cb26,-,wikitext-2 test c512 fa on,PPL,9.2484,0.06442,2026-12-17
+Qwen 3.8 27B IQ2_XXS,Qwen3.8-27B-IQ2_XXS.gguf,OK (hf xet),stock b12886 1f1e6cb26,-,llama-bench ngl99 fa1 r5,pp512 t/s,1463.23,12.44,2026-12-17
+Qwen 3.8 27B IQ2_XXS,Qwen3.8-27B-IQ2_XXS.gguf,OK (hf xet),stock b12886 1f1e6cb26,-,llama-bench ngl99 fa1 r5,tg128 t/s,44.07,0.22,2026-12-17
+Qwen 3.8 27B IQ2_XXS,Qwen3.8-27B-IQ2_XXS.gguf,OK (hf xet),stock b12886 1f1e6cb26,-,wikitext-2 test c512 fa on,PPL,8.7229,0.05715,2026-12-17
+Qwen 3.8 27B Original,openrouter qwen/qwen3.8-27b bf16,-,OpenRouter (require_parameters),A,IFEval subset200 seed1234 lm-eval 0.4.13,prompt_level_strict_acc,0.9050,0.0208,2026-12-17
+Qwen 3.8 27B Original,openrouter qwen/qwen3.8-27b bf16,-,OpenRouter (require_parameters),A,IFEval subset200 seed1234 lm-eval 0.4.13,prompt_level_loose_acc,0.9350,0.0175,2026-12-17
+Qwen 3.8 27B Original,openrouter qwen/qwen3.8-27b bf16,-,OpenRouter (require_parameters),A,IFEval subset200 seed1234 lm-eval 0.4.13,inst_level_strict_acc,0.9329,,2026-12-17
+Qwen 3.8 27B Original,openrouter qwen/qwen3.8-27b bf16,-,OpenRouter (require_parameters),A,IFEval subset200 seed1234 lm-eval 0.4.13,inst_level_loose_acc,0.9521,,2026-12-17
+Qwen 3.8 27B Original,openrouter qwen/qwen3.8-27b bf16,-,OpenRouter (require_parameters),B,IFEval subset200 seed1234 lm-eval 0.4.13,prompt_level_strict_acc,0.8950,0.0217,2026-12-17
+Qwen 3.8 27B Original,openrouter qwen/qwen3.8-27b bf16,-,OpenRouter (require_parameters),B,IFEval subset200 seed1234 lm-eval 0.4.13,prompt_level_loose_acc,0.9200,0.0192,2026-12-17
+Qwen 3.8 27B Original,openrouter qwen/qwen3.8-27b bf16,-,OpenRouter (require_parameters),B,IFEval subset200 seed1234 lm-eval 0.4.13,inst_level_strict_acc,0.9265,,2026-12-17
+Qwen 3.8 27B Original,openrouter qwen/qwen3.8-27b bf16,-,OpenRouter (require_parameters),B,IFEval subset200 seed1234 lm-eval 0.4.13,inst_level_loose_acc,0.9425,,2026-12-17
+Qwen 3.8 27B Original,openrouter qwen/qwen3.8-27b bf16,-,OpenRouter (require_parameters),A,IFEval subset200 seed1234 lm-eval 0.4.13,leere Antworten (null content),3,,2026-12-17
+Qwen 3.8 27B Original,openrouter qwen/qwen3.8-27b bf16,-,OpenRouter (require_parameters),B,IFEval subset200 seed1234 lm-eval 0.4.13,leere Antworten (null content),3,,2026-12-17
+Qwen 3.8 27B Original,openrouter qwen/qwen3.8-27b bf16,-,OpenRouter,A+B,IFEval subset200 seed1234,Kosten USD (gesamt Tag inkl. Tests),1.74,,2026-12-17
 Bonsai 2 27B,Ternary-Bonsai-2-27B-Q2_0.gguf,OK (hf xet),patched b12886 1f1e6cb26,Gegenprobe,llama-bench ngl99 fa1 r5,pp512 t/s,1459.91,13.59,2026-12-17
 Bonsai 2 27B,Ternary-Bonsai-2-27B-Q2_0.gguf,OK (hf xet),patched b12886 1f1e6cb26,Gegenprobe,llama-bench ngl99 fa1 r5,tg128 t/s,49.92,0.30,2026-12-17
+Bonsai 2 27B,Ternary-Bonsai-2-27B-Q2_0.gguf,OK (hf xet),patched b12886 1f1e6cb26,Gegenprobe,wikitext-2 test c512 fa on,PPL,9.2484,0.06442,2026-12-17

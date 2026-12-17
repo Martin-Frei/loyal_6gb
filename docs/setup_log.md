@@ -192,6 +192,27 @@ Ergebnis:
 Hinweis für IFEval: führende Leerzeilen können strikte Checks beeinflussen →
 strict **und** loose auswerten.
 
+## Schritt 11 – IFEval-Infrastruktur & Start Lauf A
+
+- lm-eval 0.4.13 (`lm_eval[api,ifeval]`, ohne PyTorch); Pilot Loyal 20 Prompts:
+  ~50–70 s/Prompt → Entscheidung: feste Teilmenge 200 Prompts (Seed 1234,
+  Prüfsumme `9f5626871520`, auf beiden Rechnern identisch erzeugt)
+- `--samples` erwartet JSON-Text (nicht Pfad) → Skript übergibt Dateiinhalt
+- Kurztests (2 Prompts) bestanden: lokal (Bonsai) und OpenRouter
+  (`provider={"quantizations":["bf16"],"require_parameters":True}` kommt als Dict an)
+- Testausgaben liegen getrennt unter `results/raw/ifeval_test/`
+- **Lauf A gestartet 17.12.2026 13:00** (`bash scripts/run_ifeval_night.sh A`)
+
+Nachweis per `curl.exe -s http://localhost:8080/slots` während Lauf A (Loyal):
+Server rechnet mit temperature 1.0, top_k 20, top_p 0.95, min_p 0,
+presence_penalty 1.5, max_tokens 16384, seed 1234, repeat_penalty 1.0;
+Generierungs-Prompt endet mit `<think>` → Thinking aktiv.
+
+Stolpersteine:
+- Konsolenfenster im Markierungsmodus („Auswählen“) pausiert den Lauf → Esc
+- Laufende Skripte nicht ersetzen/bearbeiten (bash liest stückweise)
+- Nach Strg+C im Fenster ggf. `reset` (Bracketed-Paste-Reste `[200~`)
+
 ## Offen
 
 - [x] Build abschließen, Smoke-Test mit `llama-server` (ctx 32768)
