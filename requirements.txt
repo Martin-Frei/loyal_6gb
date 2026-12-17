@@ -1,0 +1,18 @@
+# Loyal 6GB Benchmark – Python-Abhängigkeiten
+# Nur direkt genutzte Pakete, Unterabhängigkeiten löst uv selbst auf.
+#
+# venv liegt in WSL (nicht im Repo):  ~/venvs/loyal6b   (Python 3.12)
+#
+# Neu aufsetzen:
+#   ~/.local/bin/uv venv --python 3.12 ~/venvs/loyal6b
+#   ~/.local/bin/uv pip install --python ~/venvs/loyal6b/bin/python -r requirements.txt
+#
+# Aktivieren:
+#   source ~/venvs/loyal6b/bin/activate
+
+# Modell-Downloads (hf CLI)
+huggingface_hub==2.7.0
+
+# Folgen später:
+# lm-eval        -> IFEval (Stufe 3)
+# bfcl-eval      -> Tool Calling (Stufe 4)
