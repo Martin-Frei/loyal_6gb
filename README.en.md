@@ -59,7 +59,8 @@ all raw values: [`results/ergebnisse.csv`](results/ergebnisse.csv) (German label
   (llama-server), same context (32k), `--parallel 1`
 - **Loyal needs a patch** (rotated weight basis). Cross-check: Bonsai gives
   bit-identical perplexity on the patched and stock builds → the patch does not
-  affect other models
+  affect other models. Patch review: compute kernels and metadata only, applies to
+  TQ1_0 only → [`docs/patch_review.md`](docs/patch_review.md) (German)
 - **Reference:** Qwen 3.8 27B original in BF16 via OpenRouter, same harness
   (lm-eval 0.4.13), provider pinned to BF16 with full parameter support
 - **IFEval subset:** 200 of 541 prompts, seed 1234, identical for all models

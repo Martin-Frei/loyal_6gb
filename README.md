@@ -59,7 +59,8 @@ alle Rohwerte: [`results/ergebnisse.csv`](results/ergebnisse.csv).
   gleiche API (llama-server), gleicher Kontext (32k), `--parallel 1`
 - **Loyal braucht einen Patch** (rotierte Gewichtsbasis). Gegenprobe: Bonsai liefert
   auf gepatchtem und Stock-Build bitgenau dieselbe Perplexity → der Patch
-  verfälscht fremde Modelle nicht
+  verfälscht fremde Modelle nicht. Sichtprüfung des Patches: nur Rechenkernel und
+  Metadaten, greift nur für TQ1_0 → [`docs/patch_review.md`](docs/patch_review.md)
 - **Referenz:** Qwen 3.8 27B Original in BF16 über OpenRouter, gleicher Harness
   (lm-eval 0.4.13), Anbieter auf BF16 und volle Parameterunterstützung festgelegt
 - **IFEval-Teilmenge:** 200 von 541 Prompts, Seed 1234, für alle Modelle identisch
