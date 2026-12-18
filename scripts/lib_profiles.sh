@@ -30,7 +30,8 @@ select_profile() {
         B)  S_TEMP=1.0; S_TOP_P=0.95; S_TOP_K=20
             case "$model" in
                 loyal)  S_MIN_P=0;    S_PRESENCE=1.5 ;;
-                bonsai) S_MIN_P=0.05; S_PRESENCE=0.0 ;;
+                bonsai) S_MIN_P=0.05; S_PRESENCE=0.0 ;;   # Bonsai 2 Model Card
+                bonsai25) S_MIN_P=0;  S_PRESENCE=0.0 ;;   # Bonsai 2.5 Model Card
                 qwen)   S_MIN_P=0;    S_PRESENCE=0.0 ;;
                 *) echo "Unbekanntes Modell: $model" >&2; return 1 ;;
             esac ;;

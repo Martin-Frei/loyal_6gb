@@ -5,12 +5,15 @@
 #
 # Workflow:
 #   1. Lädt .env und die gemeinsamen Sampling-Profile (lib_profiles.sh)
-#   2. Für jedes Modell (Standard: loyal bonsai qwen):
+#   2. Für jedes Modell (Standard: loyal bonsai bonsai25 qwen):
 #        a) startet llama-server über start_server.sh im Hintergrund
 #        b) wartet, bis /health "ok" meldet (max. 5 Minuten)
 #        c) startet lm-eval IFEval auf der festen Teilmenge (--samples)
 #           mit den Sampling-Werten des Profils
 #        d) stoppt den Server sauber und wartet, bis der VRAM frei ist
+#      Antworten werden laufend in einem Cache (SQLite) gesichert:
+#      results/raw/ifeval/cache/<Profil>_<Modell>*  – nach einem Abbruch
+#      setzt ein Neustart mit gleichem Befehl dort fort, wo er aufgehört hat.
 #   3. Ein Fehler bei einem Modell bricht nicht die ganze Nacht ab –
 #      das nächste Modell läuft trotzdem; Zusammenfassung am Ende.
 #   4. Bei Strg+C wird ein laufender Server mit beendet.
@@ -94,7 +97,7 @@ run_model() {
     select_profile "$model" "$profile" || return 1
 
     local out_dir="results/raw/ifeval/${profile}/${model}"
-    mkdir -p "$out_dir"
+    mkdir -p "$out_dir" "results/raw/ifeval/cache"
 
     log "=== $model | Profil $profile: Server startet ==="
     setsid bash scripts/start_server.sh "$model" "$profile" >/dev/null 2>&1 &
@@ -120,6 +123,7 @@ run_model() {
         "${select_args[@]}" \
         --gen_kwargs "$gen" \
         --seed "$SEED" \
+        --use_cache "results/raw/ifeval/cache/${profile}_${model}" \
         --output_path "$out_dir" --log_samples \
         2>&1 | tee "$out_dir/lm_eval_$(date +%Y%m%d_%H%M%S).log"
     local rc=${PIPESTATUS[0]}
@@ -135,7 +139,7 @@ main() {
         echo "Aufruf: bash scripts/run_ifeval_night.sh <A|B> [modell ...]"; exit 1; }
     shift
     local models=("$@")
-    [[ ${#models[@]} -eq 0 ]] && models=(loyal bonsai qwen)
+    [[ ${#models[@]} -eq 0 ]] && models=(loyal bonsai bonsai25 qwen)
 
     if [[ -z "$LIMIT" && ! -f "$SUBSET_FILE" ]]; then
         echo "FEHLER: $SUBSET_FILE fehlt – erst make_ifeval_subset.py ausführen"; exit 1

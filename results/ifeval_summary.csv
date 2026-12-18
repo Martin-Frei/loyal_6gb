@@ -1,0 +1,6 @@
+profil,lauf,n,abdeckung,prompt_level_strict_acc,prompt_level_strict_acc_se,prompt_level_loose_acc,prompt_level_loose_acc_se,inst_level_strict_acc,inst_level_strict_acc_se,inst_level_loose_acc,inst_level_loose_acc_se,leer,leer_ids
+A,bonsai,200,200/200,0.9050,0.0208,0.9250,0.0187,0.9361,0.0138,0.9521,0.0121,4,31 352 391 471
+A,loyal,200,200/200,0.8750,0.0234,0.9000,0.0213,0.9105,0.0162,0.9297,0.0145,5,31 391 393 471 530
+A,qwen,200,200/200,0.7500,0.0307,0.7850,0.0291,0.7859,0.0232,0.8147,0.0220,25,0 13 23 31 74 91 95 98 117 120 130 141 162 225 235 239 243 288 393 395 412 454 471 495 515
+A,qwen-openrouter,200,200/200,0.9050,0.0208,0.9350,0.0175,0.9329,0.0142,0.9521,0.0121,3,31 391 471
+B,qwen-openrouter,200,200/200,0.8950,0.0217,0.9200,0.0192,0.9265,0.0148,0.9425,0.0132,3,139 391 471

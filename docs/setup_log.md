@@ -201,7 +201,17 @@ strict **und** loose auswerten.
 - Kurztests (2 Prompts) bestanden: lokal (Bonsai) und OpenRouter
   (`provider={"quantizations":["bf16"],"require_parameters":True}` kommt als Dict an)
 - Testausgaben liegen getrennt unter `results/raw/ifeval_test/`
-- **Lauf A gestartet 17.12.2026 13:00** (`bash scripts/run_ifeval_night.sh A`)
+- Lauf A gestartet 17.12.2026 13:00, versehentlich abgebrochen 15:27 bei
+  Loyal 137/200 (2:26 h) – lm-eval speichert erst am Ende → Antworten verloren
+- Seitdem `--use_cache results/raw/ifeval/cache/<Profil>_<Modell>` im Skript.
+  **Korrektur:** schützt NICHT. lm-eval meldet bei Bonsai-Start: „include
+  non-deterministic sampling. Caching will not be performed“ → bei
+  do_sample/temperature 1.0 werden gecachte Antworten nicht wiederverwendet
+  („Cached requests: 0“). Die wachsende DB-Datei war kein Beleg für Fortsetzbarkeit.
+  Abbruch = Modell neu starten. Eigene Fortsetzungslösung offen.
+- **Lauf A neu gestartet 17.12.2026 15:32**
+- IFEval-Referenz Qwen Original (OpenRouter BF16) A+B fertig, Kosten 1,74 $,
+  je 3/200 leere Antworten (null content = kein Abschluss innerhalb 16.384 Tokens)
 
 Nachweis per `curl.exe -s http://localhost:8080/slots` während Lauf A (Loyal):
 Server rechnet mit temperature 1.0, top_k 20, top_p 0.95, min_p 0,
@@ -210,6 +220,7 @@ Generierungs-Prompt endet mit `<think>` → Thinking aktiv.
 
 Stolpersteine:
 - Konsolenfenster im Markierungsmodus („Auswählen“) pausiert den Lauf → Esc
+- Strg+C ohne Markierung bricht ab → zum Kopieren Strg+Umschalt+C / Rechtsklick
 - Laufende Skripte nicht ersetzen/bearbeiten (bash liest stückweise)
 - Nach Strg+C im Fenster ggf. `reset` (Bracketed-Paste-Reste `[200~`)
 

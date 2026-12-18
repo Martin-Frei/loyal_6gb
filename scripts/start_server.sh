@@ -27,6 +27,7 @@
 # Start / Test:
 #   bash scripts/start_server.sh loyal A
 #   bash scripts/start_server.sh bonsai B
+#   bash scripts/start_server.sh bonsai25 A
 #   bash scripts/start_server.sh qwen A
 #   Test im zweiten Fenster:  curl -s http://127.0.0.1:8080/v1/models
 #   Stoppen: Strg+C
@@ -36,7 +37,7 @@ set -euo pipefail
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 usage() {
-    echo "Aufruf: bash scripts/start_server.sh <loyal|bonsai|qwen> <A|B>"
+    echo "Aufruf: bash scripts/start_server.sh <loyal|bonsai|bonsai25|qwen> <A|B>"
     echo "  A = gleiches Sampling für alle, B = Hersteller-Empfehlung"
     exit 1
 }
@@ -59,6 +60,7 @@ select_model() {
     case "$model" in
         loyal)  BUILD_DIR="$LLAMA_CPP_DIR"; MODEL_FILE="$LOYAL_GGUF";    BUILD_TAG="patched" ;;
         bonsai) BUILD_DIR="$stock_dir";     MODEL_FILE="$BONSAI_GGUF";   BUILD_TAG="stock" ;;
+        bonsai25) BUILD_DIR="$stock_dir";   MODEL_FILE="$BONSAI25_GGUF"; BUILD_TAG="stock" ;;
         qwen)   BUILD_DIR="$stock_dir";     MODEL_FILE="$QWEN_IQ2_GGUF"; BUILD_TAG="stock" ;;
         *) usage ;;
     esac
