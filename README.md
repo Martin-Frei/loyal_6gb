@@ -12,13 +12,14 @@ Und: Lassen sich die Herstellerangaben zu Loyal reproduzieren?
 
 ## Ergebnisse auf einen Blick
 
-1. **Ternär schlägt Standard-2-Bit klar.** Bei ähnlicher Dateigröße liegen Bonsai 2
-   (+15,5 Punkte) und Loyal (+12,5) bei IFEval weit vor Qwen IQ2_XXS – statistisch
-   belastbar (gepaarter McNemar-Test, p ≤ 0,0005).
-2. **Bonsai 2 (7,6 GB) erreicht das 54-GB-Original** bei IFEval (je 90,5 %).
-3. **Loyals behaupteter Vorsprung zeigt sich nicht.** Loyal liegt im Punktwert
-   3 Punkte hinter Bonsai 2 und dem Original; mit 200 Prompts ist dieser Abstand
-   aber nicht statistisch belastbar (p = 0,24).
+1. **Ternär schlägt Standard-2-Bit klar.** Bei ähnlicher Dateigröße liegen alle drei
+   ternären Modelle (Loyal, Bonsai 2, Bonsai 2.5) bei IFEval 12–15 Punkte vor
+   Qwen IQ2_XXS – statistisch belastbar (gepaarter McNemar-Test, p ≤ 0,0005).
+2. **6–8 GB ternär halten das Niveau des 54-GB-Originals:** Die ternären Modelle
+   und das Original sind bei IFEval statistisch nicht unterscheidbar (p ≥ 0,24).
+3. **Loyals behaupteter Vorsprung zeigt sich nicht.** Laut Hersteller liegt Loyal
+   vor Bonsai 2.5 und dem Original – gemessen hat Loyal unter den ternären Modellen
+   den niedrigsten Punktwert (87,5 % vs. 89,0 % / 90,5 %), statistisch gleichauf.
 4. **Loyal ist das kleinste, aber langsamste Modell** und nutzt nur ~46 % der
    Speicherbandbreite (Bonsai/Qwen: ~78 %).
 5. **Perplexity täuscht:** Die beste Perplexity (Qwen IQ2_XXS) geht mit dem
@@ -42,10 +43,11 @@ Und: Lassen sich die Herstellerangaben zu Loyal reproduzieren?
 |---|---|---|---|---|
 | Loyal 6GB | 87,5 % | 90,0 % | 91,1 % | 5 |
 | Bonsai 2 27B | **90,5 %** | 92,5 % | **93,6 %** | 4 |
+| Bonsai 2.5 27B | 89,0 % | 91,0 % | 92,7 % | 7 |
 | Qwen 3.8 27B IQ2_XXS | 75,0 % | 78,5 % | 78,6 % | 25 |
 | Qwen 3.8 27B Original (BF16, Referenz) | **90,5 %** | **93,5 %** | 93,3 % | 3 |
 
-Bonsai 2.5 und Lauf B (Hersteller-Sampling) folgen.
+Lauf B (Hersteller-Sampling) folgt.
 Details: [`results/ifeval_auswertung.md`](results/ifeval_auswertung.md),
 alle Rohwerte: [`results/ergebnisse.csv`](results/ergebnisse.csv).
 
@@ -104,8 +106,7 @@ Modelle und llama.cpp-Builds liegen außerhalb des Repos im WSL-Home.
 ## Status
 
 - [x] Speed + Perplexity: Loyal, Bonsai 2, Bonsai 2.5, Qwen IQ2_XXS
-- [x] IFEval Lauf A: Loyal, Bonsai 2, Qwen IQ2_XXS, Referenz
-- [ ] IFEval Lauf A: Bonsai 2.5
+- [x] IFEval Lauf A: Loyal, Bonsai 2, Bonsai 2.5, Qwen IQ2_XXS, Referenz
 - [ ] IFEval Lauf B (Hersteller-Sampling)
 - [ ] BFCL (Tool Calling)
 

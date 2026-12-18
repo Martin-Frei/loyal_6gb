@@ -34,6 +34,12 @@ Bonsai 2 27B,Ternary-Bonsai-2-27B-Q2_0.gguf,OK (hf xet),stock b12886 1f1e6cb26,A
 Bonsai 2.5 27B,Ternary-Bonsai-2.5-27B-Q2_0.gguf,OK (7673194848 Bytes),stock b12886 1f1e6cb26,-,llama-bench ngl99 fa1 r5,pp512 t/s,1457.40,16.18,2026-12-18
 Bonsai 2.5 27B,Ternary-Bonsai-2.5-27B-Q2_0.gguf,OK (7673194848 Bytes),stock b12886 1f1e6cb26,-,llama-bench ngl99 fa1 r5,tg128 t/s,50.59,0.46,2026-12-18
 Bonsai 2.5 27B,Ternary-Bonsai-2.5-27B-Q2_0.gguf,OK (7673194848 Bytes),stock b12886 1f1e6cb26,-,wikitext-2 test c512 fa on,PPL,12.2327,0.09892,2026-12-18
+Bonsai 2.5 27B,Ternary-Bonsai-2.5-27B-Q2_0.gguf,OK (7673194848 Bytes),stock b12886 1f1e6cb26,A,IFEval subset200 seed1234 lm-eval 0.4.13,prompt_level_strict_acc,0.8900,0.0222,2026-12-18
+Bonsai 2.5 27B,Ternary-Bonsai-2.5-27B-Q2_0.gguf,OK (7673194848 Bytes),stock b12886 1f1e6cb26,A,IFEval subset200 seed1234 lm-eval 0.4.13,prompt_level_loose_acc,0.9100,0.0203,2026-12-18
+Bonsai 2.5 27B,Ternary-Bonsai-2.5-27B-Q2_0.gguf,OK (7673194848 Bytes),stock b12886 1f1e6cb26,A,IFEval subset200 seed1234 lm-eval 0.4.13,inst_level_strict_acc,0.9265,,2026-12-18
+Bonsai 2.5 27B,Ternary-Bonsai-2.5-27B-Q2_0.gguf,OK (7673194848 Bytes),stock b12886 1f1e6cb26,A,IFEval subset200 seed1234 lm-eval 0.4.13,inst_level_loose_acc,0.9393,,2026-12-18
+Bonsai 2.5 27B,Ternary-Bonsai-2.5-27B-Q2_0.gguf,OK (7673194848 Bytes),stock b12886 1f1e6cb26,A,IFEval subset200 seed1234 lm-eval 0.4.13,Laufzeit 200 Prompts,3:19:21 (59.8 s/Prompt),,2026-12-18
+Bonsai 2.5 27B,Ternary-Bonsai-2.5-27B-Q2_0.gguf,OK (7673194848 Bytes),stock b12886 1f1e6cb26,A,IFEval subset200 seed1234 lm-eval 0.4.13,leere Antworten (samples),7,,2026-12-18
 Qwen 3.8 27B IQ2_XXS,Qwen3.8-27B-IQ2_XXS.gguf,OK (hf xet),stock b12886 1f1e6cb26,A,IFEval subset200 seed1234 lm-eval 0.4.13,prompt_level_strict_acc,0.7500,0.0307,2026-12-18
 Qwen 3.8 27B IQ2_XXS,Qwen3.8-27B-IQ2_XXS.gguf,OK (hf xet),stock b12886 1f1e6cb26,A,IFEval subset200 seed1234 lm-eval 0.4.13,prompt_level_loose_acc,0.7850,0.0291,2026-12-18
 Qwen 3.8 27B IQ2_XXS,Qwen3.8-27B-IQ2_XXS.gguf,OK (hf xet),stock b12886 1f1e6cb26,A,IFEval subset200 seed1234 lm-eval 0.4.13,inst_level_strict_acc,0.7859,,2026-12-18
