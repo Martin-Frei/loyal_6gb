@@ -171,7 +171,8 @@ def _pct(x: float) -> str:
 def write_reports(rows, pairs, subset_ids, out_dir: Path) -> str:
     lines = ["# IFEval-Auswertung (automatisch erzeugt)", ""]
     lines.append("Metriken in %, ± = Standardfehler (wie lm-eval). "
-                 "Leere Antworten zählen als falsch.")
+                 "Leere Antworten zählen als falsch. Erklärung aller Begriffe und des "
+                 "McNemar-Tests: [docs/tests_erklaert.md](../docs/tests_erklaert.md)")
     lines.append("")
     lines.append("| Profil | Lauf | n | Abdeckung | prompt strict | prompt loose | "
                  "inst strict | inst loose | leer |")

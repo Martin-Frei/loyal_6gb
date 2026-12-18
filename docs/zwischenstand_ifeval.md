@@ -4,6 +4,7 @@ Feste Teilmenge: 200 von 541 Prompts, Seed 1234 (Prüfsumme `9f5626871520`),
 lm-eval 0.4.13, max_gen_toks 16384, Thinking an.
 Profil A = gleiches Sampling für alle (temp 1.0, top-p 0.95, top-k 20,
 min-p 0, presence 1.5). Auswertung: `scripts/analyze_ifeval.py`.
+Begriffe und McNemar-Test einfach erklärt: [tests_erklaert.md](tests_erklaert.md).
 
 ## Ergebnisse Profil A
 

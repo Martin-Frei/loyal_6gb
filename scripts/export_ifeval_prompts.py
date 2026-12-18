@@ -98,6 +98,9 @@ def write_md(runs, prompts, path: Path) -> None:
     L.append(f"{len(ids)} Prompts (Teilmenge Seed 1234). Bewertet: prompt-level strict – "
              "alle Regeln eines Prompts müssen exakt erfüllt sein.")
     L.append("")
+    L.append("Was IFEval prüft und wie die Wertungen funktionieren: "
+             "[docs/tests_erklaert.md](../docs/tests_erklaert.md)")
+    L.append("")
     L.append("**Legende:** ✔ bestanden · ✘ nicht bestanden · ∅ leere Antwort "
              "(kein Abschluss in 16.384 Tokens) · – nicht gelaufen")
     L.append("")

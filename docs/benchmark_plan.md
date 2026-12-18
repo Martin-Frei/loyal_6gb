@@ -1,5 +1,7 @@
 # Benchmark-Plan Loyal 6GB
 
+Einfache Erklärung aller Tests: [tests_erklaert.md](tests_erklaert.md)
+
 ## Modelle
 
 | Modell | Wo | Speed | PPL | IFEval/BFCL |

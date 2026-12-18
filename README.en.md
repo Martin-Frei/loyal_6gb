@@ -2,6 +2,8 @@
 
 🇬🇧 English | 🇩🇪 [Deutsche Version (main)](README.md)
 
+📖 **New here?** [All tests explained in plain language](docs/tests_erklaert.md) (German) – from “ternary” to the McNemar test, with examples.
+
 A reproducible comparison of **Loyal 6GB** (a ternary variant of Qwen 3.8 27B)
 against other models of the same size class – on an **RTX 4070 with 12 GB**,
 under identical conditions and with our own reference run of the original model.
@@ -67,7 +69,7 @@ all raw values: [`results/ergebnisse.csv`](results/ergebnisse.csv) (German label
   (checksum `9f5626871520`) – uncertainty ±2–3 points
 - **Sampling:** run A identical for all (temp 1.0, top-p 0.95, top-k 20, min-p 0,
   presence 1.5); run B vendor recommendation per model
-- **Statistics:** paired exact McNemar test, prompt by prompt
+- **Statistics:** paired exact McNemar test, prompt by prompt (explained in German: [`docs/tests_erklaert.md`](docs/tests_erklaert.md))
 - **Empty answers** (no completion within 16,384 tokens) count as wrong
 
 ## Hardware & environment
