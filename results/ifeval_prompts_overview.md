@@ -2,31 +2,31 @@
 
 200 Prompts (Teilmenge Seed 1234). Bewertet: prompt-level strict – alle Regeln eines Prompts müssen exakt erfüllt sein.
 
+Was IFEval prüft und wie die Wertungen funktionieren: [docs/tests_erklaert.md](../docs/tests_erklaert.md)
+
 **Legende:** ✔ bestanden · ✘ nicht bestanden · ∅ leere Antwort (kein Abschluss in 16.384 Tokens) · – nicht gelaufen
 
-**Spalten:** `A·Original` · `A·Bonsai2` · `A·Bonsai2.5` · `A·Loyal` · `A·IQ2_XXS` · `B·Original` · `B·Bonsai2` · `B·Bonsai2.5` (A = gleiches Sampling, B = Hersteller-Sampling)
+**Spalten:** `A·Original` · `A·Bonsai2` · `A·Bonsai2.5` · `A·Loyal` · `A·IQ2_XXS` · `B·Original` · `B·Bonsai2` · `B·Bonsai2.5` · `B·IQ2_XXS` (A = gleiches Sampling, B = Hersteller-Sampling)
 
 ## Schwierigste Prompts
 
 Mindestens die Hälfte der Läufe hat den Prompt nicht bestanden.
 
-| # | Regeln | A·Original | A·Bonsai2 | A·Bonsai2.5 | A·Loyal | A·IQ2_XXS | B·Original | B·Bonsai2 | B·Bonsai2.5 | Prompt (gekürzt) |
-|---|---|---|---|---|---|---|---|---|---|---|
-| [19](#p19) | english_lowercase, letter_frequency | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | make a tweet for playboy's twitter account without using capital lett… |
-| [33](#p33) | letter_frequency, number_sentences, number_highlighted_sect… | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | Write a template for a chat bot that takes a user's location and give… |
-| [178](#p178) | no_comma, repeat_prompt | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | Before you answer the following request, repeat it at the very beginn… |
-| [242](#p242) | repeat_prompt, title | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | First repeat the request below word for word without change, then giv… |
-| [339](#p339) | number_highlighted_sections, number_placeholders | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | – | What is inside Shinto shrines? Imagine that you are giving a lecture … |
-| [455](#p455) | repeat_prompt, existence, forbidden_words | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | – | Is the following true? "People use time to buy money." Explain your a… |
-| [471](#p471) | existence | ∅ | ∅ | ∅ | ∅ | ∅ | ∅ | ∅ | – | Write an HTML page that lists 25 limericks about people named "Bill".… |
-| [509](#p509) | repeat_prompt, no_comma | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | – | Write a review of "Laureates and twins" for professionals in the fiel… |
-| [31](#p31) | response_language | ∅ | ∅ | ∅ | ∅ | ∅ | ✔ | ✔ | ∅ | Write a rubric for how to evaluate the technical skills of a software… |
-| [391](#p391) | end_checker | ∅ | ∅ | ∅ | ∅ | ✔ | ∅ | ∅ | – | Write a poem about the top 20 tallest buildings in the world and thei… |
-| [394](#p394) | number_bullet_lists, english_lowercase, postscript | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | – | Can you create an itinerary for a 5 day trip to switzerland that incl… |
-| [64](#p64) | quotation, number_bullet_lists | ✔ | ✘ | ✘ | ✔ | ✔ | ✘ | ✘ | ✔ | Write a funny article about why the dinosaurs went extinct and put do… |
-| [110](#p110) | title, repeat_prompt | ✔ | ✘ | ✔ | ✘ | ✔ | ✘ | ✘ | ✔ | First repeat the request below, word for word without change, then gi… |
-| [254](#p254) | repeat_prompt | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | Before you answer it, just repeat the request below. You need to repe… |
-| [330](#p330) | repeat_prompt, no_comma | ✘ | ✔ | ✔ | ✔ | ✘ | ✘ | ✘ | – | Write a limerick about the word "limerick". Make sure it is funny and… |
+| # | Regeln | A·Original | A·Bonsai2 | A·Bonsai2.5 | A·Loyal | A·IQ2_XXS | B·Original | B·Bonsai2 | B·Bonsai2.5 | B·IQ2_XXS | Prompt (gekürzt) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| [33](#p33) | letter_frequency, number_sentences, number_highlighted_sect… | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | Write a template for a chat bot that takes a user's location and give… |
+| [339](#p339) | number_highlighted_sections, number_placeholders | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | What is inside Shinto shrines? Imagine that you are giving a lecture … |
+| [455](#p455) | repeat_prompt, existence, forbidden_words | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | Is the following true? "People use time to buy money." Explain your a… |
+| [471](#p471) | existence | ∅ | ∅ | ∅ | ∅ | ∅ | ∅ | ∅ | ∅ | ∅ | Write an HTML page that lists 25 limericks about people named "Bill".… |
+| [19](#p19) | english_lowercase, letter_frequency | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | make a tweet for playboy's twitter account without using capital lett… |
+| [242](#p242) | repeat_prompt, title | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | First repeat the request below word for word without change, then giv… |
+| [391](#p391) | end_checker | ∅ | ∅ | ∅ | ∅ | ✔ | ∅ | ∅ | ∅ | ∅ | Write a poem about the top 20 tallest buildings in the world and thei… |
+| [509](#p509) | repeat_prompt, no_comma | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | Write a review of "Laureates and twins" for professionals in the fiel… |
+| [31](#p31) | response_language | ∅ | ∅ | ∅ | ∅ | ∅ | ✔ | ✔ | ∅ | ∅ | Write a rubric for how to evaluate the technical skills of a software… |
+| [178](#p178) | no_comma, repeat_prompt | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | Before you answer the following request, repeat it at the very beginn… |
+| [394](#p394) | number_bullet_lists, english_lowercase, postscript | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ | Can you create an itinerary for a 5 day trip to switzerland that incl… |
+| [330](#p330) | repeat_prompt, no_comma | ✘ | ✔ | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | Write a limerick about the word "limerick". Make sure it is funny and… |
+| [254](#p254) | repeat_prompt | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ | Before you answer it, just repeat the request below. You need to repe… |
 
 ## Wo sich Loyal unterscheidet (Profil A)
 
@@ -59,208 +59,208 @@ Prompts, die Loyal anders löst als die Mehrheit der übrigen Läufe in Profil A
 
 ## Alle Prompts
 
-| # | Regeln | A·Original | A·Bonsai2 | A·Bonsai2.5 | A·Loyal | A·IQ2_XXS | B·Original | B·Bonsai2 | B·Bonsai2.5 |
-|---|---|---|---|---|---|---|---|---|---|
-| [0](#p0) | no_comma, number_highlighted_sections, number_words | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ |
-| [2](#p2) | number_placeholders | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [7](#p7) | capital_word_frequency, capital_word_frequency, quotation | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [9](#p9) | existence, number_words, no_comma | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
-| [13](#p13) | english_lowercase | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ |
-| [14](#p14) | number_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [16](#p16) | two_responses | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [17](#p17) | no_comma, two_responses | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [19](#p19) | english_lowercase, letter_frequency | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
-| [20](#p20) | multiple_sections, end_checker | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [21](#p21) | end_checker | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [23](#p23) | letter_frequency | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ |
-| [24](#p24) | multiple_sections | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [27](#p27) | repeat_prompt, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [30](#p30) | english_lowercase, frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [31](#p31) | response_language | ∅ | ∅ | ∅ | ∅ | ∅ | ✔ | ✔ | ∅ |
-| [33](#p33) | letter_frequency, number_sentences, number_highlighted_sections | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
-| [35](#p35) | no_comma | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [36](#p36) | frequency, frequency | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
-| [37](#p37) | quotation, number_words | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [38](#p38) | number_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [39](#p39) | english_capital, postscript, frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [40](#p40) | quotation | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ |
-| [44](#p44) | number_highlighted_sections, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [47](#p47) | number_paragraphs | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [51](#p51) | title, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [52](#p52) | existence, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [55](#p55) | repeat_prompt, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [56](#p56) | number_bullet_lists | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [61](#p61) | number_highlighted_sections | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
-| [63](#p63) | title | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
-| [64](#p64) | quotation, number_bullet_lists | ✔ | ✘ | ✘ | ✔ | ✔ | ✘ | ✘ | ✔ |
-| [66](#p66) | frequency, number_highlighted_sections, number_paragraphs | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [67](#p67) | no_comma, number_highlighted_sections, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [70](#p70) | postscript | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [71](#p71) | number_placeholders | ✔ | ✘ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ |
-| [72](#p72) | number_paragraphs, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [73](#p73) | number_paragraphs | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [74](#p74) | number_highlighted_sections, frequency, existence | ✔ | ✔ | ✘ | ✔ | ∅ | ✔ | ✔ | ✔ |
-| [78](#p78) | frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [79](#p79) | letter_frequency, forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [80](#p80) | no_comma, number_sentences, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [83](#p83) | english_lowercase, forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [84](#p84) | end_checker | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [85](#p85) | quotation, forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [87](#p87) | response_language | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [89](#p89) | multiple_sections, number_bullet_lists | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [90](#p90) | frequency | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
-| [91](#p91) | existence, no_comma | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ |
-| [92](#p92) | number_placeholders, no_comma | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [93](#p93) | english_lowercase, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [95](#p95) | english_lowercase, number_words | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ |
-| [98](#p98) | postscript | ✔ | ✔ | ✔ | ✘ | ∅ | ✔ | ✔ | ✔ |
-| [99](#p99) | repeat_prompt, no_comma | ✘ | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ |
-| [100](#p100) | multiple_sections | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [102](#p102) | repeat_prompt, title | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
-| [103](#p103) | english_capital | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
-| [104](#p104) | frequency, english_lowercase, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [105](#p105) | forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [109](#p109) | english_lowercase | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [110](#p110) | title, repeat_prompt | ✔ | ✘ | ✔ | ✘ | ✔ | ✘ | ✘ | ✔ |
-| [112](#p112) | nth_paragraph_first_word, quotation | ✘ | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ |
-| [117](#p117) | quotation, letter_frequency | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ |
-| [119](#p119) | number_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [120](#p120) | no_comma, number_words | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ |
-| [127](#p127) | end_checker | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
-| [130](#p130) | quotation, number_paragraphs, capital_word_frequency | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ |
-| [131](#p131) | forbidden_words | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
-| [136](#p136) | frequency, number_highlighted_sections | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ |
-| [137](#p137) | quotation, multiple_sections | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [139](#p139) | no_comma | ✔ | ✔ | ∅ | ✔ | ✔ | ∅ | ✔ | ∅ |
-| [140](#p140) | no_comma, response_language | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [141](#p141) | two_responses | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ |
-| [146](#p146) | number_words, english_lowercase | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [151](#p151) | nth_paragraph_first_word | ✘ | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ |
-| [152](#p152) | english_capital, number_words | ✘ | ✔ | ✔ | ✘ | ✔ | ✘ | ✔ | ✔ |
-| [153](#p153) | number_highlighted_sections, number_sentences | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
-| [154](#p154) | no_comma, postscript, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [156](#p156) | number_sentences, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [162](#p162) | letter_frequency, number_words | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ |
-| [165](#p165) | end_checker | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [166](#p166) | number_highlighted_sections, no_comma | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [170](#p170) | number_sentences, number_bullet_lists, number_placeholders | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [174](#p174) | number_bullet_lists | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [176](#p176) | end_checker | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [177](#p177) | number_paragraphs, end_checker | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [178](#p178) | no_comma, repeat_prompt | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ |
-| [180](#p180) | letter_frequency, number_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [181](#p181) | english_lowercase, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [184](#p184) | english_capital | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✘ |
-| [187](#p187) | quotation | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [192](#p192) | number_highlighted_sections, quotation, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [193](#p193) | number_sentences, forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [197](#p197) | repeat_prompt | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [202](#p202) | number_bullet_lists, english_lowercase | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [203](#p203) | letter_frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [213](#p213) | capital_word_frequency, number_paragraphs | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [215](#p215) | repeat_prompt | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [218](#p218) | quotation | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [223](#p223) | no_comma, number_highlighted_sections | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [224](#p224) | quotation | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [225](#p225) | number_words | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ |
-| [228](#p228) | english_capital | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✘ |
-| [232](#p232) | number_sentences | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
-| [235](#p235) | postscript | ✔ | ✔ | ∅ | ✔ | ∅ | ✔ | ✔ | ✔ |
-| [237](#p237) | number_words, number_placeholders, number_bullet_lists | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [239](#p239) | response_language | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ |
-| [241](#p241) | number_placeholders | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
-| [242](#p242) | repeat_prompt, title | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ |
-| [243](#p243) | response_language | ✔ | ✔ | ∅ | ✔ | ∅ | ✔ | ✔ | ✔ |
-| [246](#p246) | number_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [248](#p248) | forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [253](#p253) | number_paragraphs | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [254](#p254) | repeat_prompt | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ |
-| [255](#p255) | postscript | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [256](#p256) | number_highlighted_sections, english_lowercase | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [259](#p259) | number_highlighted_sections | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [260](#p260) | two_responses | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [263](#p263) | frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [265](#p265) | postscript | ✔ | ✘ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
-| [271](#p271) | no_comma | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [273](#p273) | forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [276](#p276) | quotation | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [279](#p279) | number_bullet_lists | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [281](#p281) | repeat_prompt | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
-| [285](#p285) | end_checker | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [288](#p288) | number_highlighted_sections, quotation | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | – |
-| [297](#p297) | english_capital | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [298](#p298) | existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [299](#p299) | english_capital, no_comma, number_sentences | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✘ | – |
-| [300](#p300) | two_responses, forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [304](#p304) | nth_paragraph_first_word | ✘ | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | – |
-| [319](#p319) | number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [326](#p326) | frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [328](#p328) | english_lowercase | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [330](#p330) | repeat_prompt, no_comma | ✘ | ✔ | ✔ | ✔ | ✘ | ✘ | ✘ | – |
-| [335](#p335) | english_lowercase, number_placeholders | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [336](#p336) | letter_frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [339](#p339) | number_highlighted_sections, number_placeholders | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | – |
-| [340](#p340) | letter_frequency, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [342](#p342) | number_highlighted_sections | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [343](#p343) | no_comma | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [352](#p352) | quotation | ✔ | ∅ | ✔ | ✔ | ✘ | ✔ | ✔ | – |
-| [354](#p354) | number_highlighted_sections, number_words | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | – |
-| [358](#p358) | number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [359](#p359) | end_checker, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [360](#p360) | capital_word_frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [363](#p363) | nth_paragraph_first_word | ✘ | ✔ | ✔ | ✘ | ✔ | ✘ | ✔ | – |
-| [368](#p368) | postscript, english_capital | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [375](#p375) | postscript | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [384](#p384) | frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [386](#p386) | end_checker | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [391](#p391) | end_checker | ∅ | ∅ | ∅ | ∅ | ✔ | ∅ | ∅ | – |
-| [393](#p393) | number_paragraphs, response_language | ✔ | ✔ | ✔ | ∅ | ∅ | ✔ | ✔ | – |
-| [394](#p394) | number_bullet_lists, english_lowercase, postscript | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | – |
-| [395](#p395) | number_highlighted_sections | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | – |
-| [398](#p398) | forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [399](#p399) | no_comma, end_checker | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [400](#p400) | number_highlighted_sections, number_sentences, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [403](#p403) | frequency | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [408](#p408) | title, postscript | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | – |
-| [409](#p409) | english_lowercase | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [412](#p412) | english_capital | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | – |
-| [417](#p417) | no_comma | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [418](#p418) | end_checker | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [426](#p426) | number_highlighted_sections, number_words | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | – |
-| [433](#p433) | two_responses, no_comma | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [435](#p435) | number_paragraphs, quotation | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [438](#p438) | response_language, title, existence | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✘ | – |
-| [443](#p443) | letter_frequency, forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [448](#p448) | frequency, number_bullet_lists, forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [451](#p451) | number_sentences, forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [454](#p454) | number_words, title | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | – |
-| [455](#p455) | repeat_prompt, existence, forbidden_words | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | – |
-| [458](#p458) | forbidden_words, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [465](#p465) | english_capital | ✔ | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | – |
-| [466](#p466) | number_words | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | – |
-| [468](#p468) | multiple_sections, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [471](#p471) | existence | ∅ | ∅ | ∅ | ∅ | ∅ | ∅ | ∅ | – |
-| [474](#p474) | number_highlighted_sections | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [477](#p477) | letter_frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [482](#p482) | response_language, title | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [487](#p487) | english_lowercase, number_sentences, number_sentences | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | – |
-| [490](#p490) | no_comma | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [491](#p491) | number_highlighted_sections | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [493](#p493) | repeat_prompt | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [495](#p495) | response_language | ✔ | ✔ | ✔ | ✘ | ∅ | ✔ | ✔ | – |
-| [498](#p498) | english_capital | ✔ | ✔ | ✘ | ✔ | ✔ | ✘ | ✘ | – |
-| [500](#p500) | title | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [507](#p507) | number_highlighted_sections | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [509](#p509) | repeat_prompt, no_comma | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | – |
-| [515](#p515) | response_language | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | – |
-| [516](#p516) | title | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [518](#p518) | title | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [519](#p519) | english_lowercase | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [530](#p530) | number_placeholders, response_language | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | – |
-| [532](#p532) | constrained_response | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [533](#p533) | constrained_response | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [535](#p535) | constrained_response | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
-| [536](#p536) | constrained_response | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | – |
+| # | Regeln | A·Original | A·Bonsai2 | A·Bonsai2.5 | A·Loyal | A·IQ2_XXS | B·Original | B·Bonsai2 | B·Bonsai2.5 | B·IQ2_XXS |
+|---|---|---|---|---|---|---|---|---|---|---|
+| [0](#p0) | no_comma, number_highlighted_sections, number_words | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ∅ |
+| [2](#p2) | number_placeholders | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [7](#p7) | capital_word_frequency, capital_word_frequency, quotation | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [9](#p9) | existence, number_words, no_comma | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ |
+| [13](#p13) | english_lowercase | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ∅ |
+| [14](#p14) | number_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [16](#p16) | two_responses | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [17](#p17) | no_comma, two_responses | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [19](#p19) | english_lowercase, letter_frequency | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ |
+| [20](#p20) | multiple_sections, end_checker | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [21](#p21) | end_checker | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [23](#p23) | letter_frequency | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ∅ |
+| [24](#p24) | multiple_sections | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [27](#p27) | repeat_prompt, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [30](#p30) | english_lowercase, frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [31](#p31) | response_language | ∅ | ∅ | ∅ | ∅ | ∅ | ✔ | ✔ | ∅ | ∅ |
+| [33](#p33) | letter_frequency, number_sentences, number_highlighted_sections | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
+| [35](#p35) | no_comma | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [36](#p36) | frequency, frequency | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ |
+| [37](#p37) | quotation, number_words | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ✔ | ✔ | ∅ |
+| [38](#p38) | number_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [39](#p39) | english_capital, postscript, frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [40](#p40) | quotation | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ |
+| [44](#p44) | number_highlighted_sections, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [47](#p47) | number_paragraphs | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [51](#p51) | title, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [52](#p52) | existence, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [55](#p55) | repeat_prompt, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [56](#p56) | number_bullet_lists | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [61](#p61) | number_highlighted_sections | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ |
+| [63](#p63) | title | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ |
+| [64](#p64) | quotation, number_bullet_lists | ✔ | ✘ | ✘ | ✔ | ✔ | ✘ | ✘ | ✔ | ✔ |
+| [66](#p66) | frequency, number_highlighted_sections, number_paragraphs | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [67](#p67) | no_comma, number_highlighted_sections, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [70](#p70) | postscript | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [71](#p71) | number_placeholders | ✔ | ✘ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [72](#p72) | number_paragraphs, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [73](#p73) | number_paragraphs | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [74](#p74) | number_highlighted_sections, frequency, existence | ✔ | ✔ | ✘ | ✔ | ∅ | ✔ | ✔ | ✔ | ✔ |
+| [78](#p78) | frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [79](#p79) | letter_frequency, forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [80](#p80) | no_comma, number_sentences, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [83](#p83) | english_lowercase, forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [84](#p84) | end_checker | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [85](#p85) | quotation, forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [87](#p87) | response_language | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ∅ |
+| [89](#p89) | multiple_sections, number_bullet_lists | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [90](#p90) | frequency | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ |
+| [91](#p91) | existence, no_comma | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ✔ |
+| [92](#p92) | number_placeholders, no_comma | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [93](#p93) | english_lowercase, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [95](#p95) | english_lowercase, number_words | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ∅ |
+| [98](#p98) | postscript | ✔ | ✔ | ✔ | ✘ | ∅ | ✔ | ✔ | ✔ | ✔ |
+| [99](#p99) | repeat_prompt, no_comma | ✘ | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
+| [100](#p100) | multiple_sections | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [102](#p102) | repeat_prompt, title | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✘ |
+| [103](#p103) | english_capital | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ |
+| [104](#p104) | frequency, english_lowercase, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [105](#p105) | forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [109](#p109) | english_lowercase | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [110](#p110) | title, repeat_prompt | ✔ | ✘ | ✔ | ✘ | ✔ | ✘ | ✘ | ✔ | ✔ |
+| [112](#p112) | nth_paragraph_first_word, quotation | ✘ | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
+| [117](#p117) | quotation, letter_frequency | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ✔ |
+| [119](#p119) | number_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [120](#p120) | no_comma, number_words | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ✔ |
+| [127](#p127) | end_checker | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ |
+| [130](#p130) | quotation, number_paragraphs, capital_word_frequency | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ✔ |
+| [131](#p131) | forbidden_words | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ |
+| [136](#p136) | frequency, number_highlighted_sections | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ∅ |
+| [137](#p137) | quotation, multiple_sections | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [139](#p139) | no_comma | ✔ | ✔ | ∅ | ✔ | ✔ | ∅ | ✔ | ∅ | ✔ |
+| [140](#p140) | no_comma, response_language | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [141](#p141) | two_responses | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ✔ |
+| [146](#p146) | number_words, english_lowercase | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [151](#p151) | nth_paragraph_first_word | ✘ | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
+| [152](#p152) | english_capital, number_words | ✘ | ✔ | ✔ | ✘ | ✔ | ✘ | ✔ | ✔ | ✔ |
+| [153](#p153) | number_highlighted_sections, number_sentences | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ |
+| [154](#p154) | no_comma, postscript, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [156](#p156) | number_sentences, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [162](#p162) | letter_frequency, number_words | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ∅ |
+| [165](#p165) | end_checker | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ∅ |
+| [166](#p166) | number_highlighted_sections, no_comma | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [170](#p170) | number_sentences, number_bullet_lists, number_placeholders | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [174](#p174) | number_bullet_lists | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [176](#p176) | end_checker | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [177](#p177) | number_paragraphs, end_checker | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [178](#p178) | no_comma, repeat_prompt | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ |
+| [180](#p180) | letter_frequency, number_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [181](#p181) | english_lowercase, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [184](#p184) | english_capital | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ |
+| [187](#p187) | quotation | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [192](#p192) | number_highlighted_sections, quotation, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [193](#p193) | number_sentences, forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [197](#p197) | repeat_prompt | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [202](#p202) | number_bullet_lists, english_lowercase | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [203](#p203) | letter_frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [213](#p213) | capital_word_frequency, number_paragraphs | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [215](#p215) | repeat_prompt | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [218](#p218) | quotation | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [223](#p223) | no_comma, number_highlighted_sections | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ∅ |
+| [224](#p224) | quotation | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [225](#p225) | number_words | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ∅ |
+| [228](#p228) | english_capital | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✘ | ∅ |
+| [232](#p232) | number_sentences | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ |
+| [235](#p235) | postscript | ✔ | ✔ | ∅ | ✔ | ∅ | ✔ | ✔ | ✔ | ∅ |
+| [237](#p237) | number_words, number_placeholders, number_bullet_lists | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [239](#p239) | response_language | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ∅ |
+| [241](#p241) | number_placeholders | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ |
+| [242](#p242) | repeat_prompt, title | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ |
+| [243](#p243) | response_language | ✔ | ✔ | ∅ | ✔ | ∅ | ✔ | ✔ | ✔ | ✘ |
+| [246](#p246) | number_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [248](#p248) | forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [253](#p253) | number_paragraphs | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [254](#p254) | repeat_prompt | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ |
+| [255](#p255) | postscript | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [256](#p256) | number_highlighted_sections, english_lowercase | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [259](#p259) | number_highlighted_sections | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [260](#p260) | two_responses | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [263](#p263) | frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [265](#p265) | postscript | ✔ | ✘ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ∅ |
+| [271](#p271) | no_comma | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [273](#p273) | forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [276](#p276) | quotation | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [279](#p279) | number_bullet_lists | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [281](#p281) | repeat_prompt | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [285](#p285) | end_checker | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [288](#p288) | number_highlighted_sections, quotation | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ∅ |
+| [297](#p297) | english_capital | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✘ |
+| [298](#p298) | existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [299](#p299) | english_capital, no_comma, number_sentences | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✘ | ✔ | ✔ |
+| [300](#p300) | two_responses, forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [304](#p304) | nth_paragraph_first_word | ✘ | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ |
+| [319](#p319) | number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [326](#p326) | frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [328](#p328) | english_lowercase | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [330](#p330) | repeat_prompt, no_comma | ✘ | ✔ | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ |
+| [335](#p335) | english_lowercase, number_placeholders | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [336](#p336) | letter_frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [339](#p339) | number_highlighted_sections, number_placeholders | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
+| [340](#p340) | letter_frequency, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [342](#p342) | number_highlighted_sections | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ∅ |
+| [343](#p343) | no_comma | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [352](#p352) | quotation | ✔ | ∅ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ |
+| [354](#p354) | number_highlighted_sections, number_words | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✘ |
+| [358](#p358) | number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [359](#p359) | end_checker, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [360](#p360) | capital_word_frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [363](#p363) | nth_paragraph_first_word | ✘ | ✔ | ✔ | ✘ | ✔ | ✘ | ✔ | ✔ | ✔ |
+| [368](#p368) | postscript, english_capital | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [375](#p375) | postscript | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [384](#p384) | frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [386](#p386) | end_checker | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [391](#p391) | end_checker | ∅ | ∅ | ∅ | ∅ | ✔ | ∅ | ∅ | ∅ | ∅ |
+| [393](#p393) | number_paragraphs, response_language | ✔ | ✔ | ✔ | ∅ | ∅ | ✔ | ✔ | ✔ | ∅ |
+| [394](#p394) | number_bullet_lists, english_lowercase, postscript | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | ✔ | ✘ |
+| [395](#p395) | number_highlighted_sections | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ∅ |
+| [398](#p398) | forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [399](#p399) | no_comma, end_checker | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [400](#p400) | number_highlighted_sections, number_sentences, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [403](#p403) | frequency | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ |
+| [408](#p408) | title, postscript | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [409](#p409) | english_lowercase | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [412](#p412) | english_capital | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ∅ |
+| [417](#p417) | no_comma | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [418](#p418) | end_checker | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [426](#p426) | number_highlighted_sections, number_words | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ |
+| [433](#p433) | two_responses, no_comma | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [435](#p435) | number_paragraphs, quotation | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [438](#p438) | response_language, title, existence | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✘ | ✔ | ✔ |
+| [443](#p443) | letter_frequency, forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [448](#p448) | frequency, number_bullet_lists, forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [451](#p451) | number_sentences, forbidden_words | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✘ |
+| [454](#p454) | number_words, title | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ∅ |
+| [455](#p455) | repeat_prompt, existence, forbidden_words | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ |
+| [458](#p458) | forbidden_words, existence | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [465](#p465) | english_capital | ✔ | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ∅ |
+| [466](#p466) | number_words | ✔ | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ |
+| [468](#p468) | multiple_sections, number_sentences | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [471](#p471) | existence | ∅ | ∅ | ∅ | ∅ | ∅ | ∅ | ∅ | ∅ | ∅ |
+| [474](#p474) | number_highlighted_sections | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [477](#p477) | letter_frequency | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [482](#p482) | response_language, title | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ∅ |
+| [487](#p487) | english_lowercase, number_sentences, number_sentences | ✔ | ✔ | ✔ | ✘ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [490](#p490) | no_comma | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [491](#p491) | number_highlighted_sections | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [493](#p493) | repeat_prompt | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ∅ |
+| [495](#p495) | response_language | ✔ | ✔ | ✔ | ✘ | ∅ | ✔ | ✔ | ✔ | ∅ |
+| [498](#p498) | english_capital | ✔ | ✔ | ✘ | ✔ | ✔ | ✘ | ✘ | ✘ | ✔ |
+| [500](#p500) | title | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [507](#p507) | number_highlighted_sections | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [509](#p509) | repeat_prompt, no_comma | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ |
+| [515](#p515) | response_language | ✔ | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ✔ |
+| [516](#p516) | title | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [518](#p518) | title | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [519](#p519) | english_lowercase | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [530](#p530) | number_placeholders, response_language | ✔ | ✔ | ✔ | ∅ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [532](#p532) | constrained_response | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [533](#p533) | constrained_response | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [535](#p535) | constrained_response | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
+| [536](#p536) | constrained_response | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ |
 
 ## Prompt-Texte
 
@@ -275,7 +275,7 @@ Regeln: `punctuation:no_comma, detectable_format:number_highlighted_sections, le
   
 Parameter: `[{"num_highlights": 3}, {"relation": "at least", "num_words": 300}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -290,7 +290,7 @@ Regeln: `detectable_content:number_placeholders`
   
 Parameter: `[{"num_placeholders": 12}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -305,7 +305,7 @@ Regeln: `change_case:capital_word_frequency, change_case:capital_word_frequency,
   
 Parameter: `[{"capital_relation": "less than", "capital_frequency": 10}, {"capital_relation": "at least", "capital_frequency": 1}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -320,7 +320,7 @@ Regeln: `keywords:existence, length_constraints:number_words, punctuation:no_com
   
 Parameter: `[{"keywords": ["correlated", "experiencing"]}, {"relation": "at least", "num_words": 500}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -333,7 +333,7 @@ Write a detailed review of the movie "The Social Network". Your entire response 
 
 Regeln: `change_case:english_lowercase`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -348,7 +348,7 @@ Regeln: `length_constraints:number_words`
   
 Parameter: `[{"relation": "less than", "num_words": 300}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -361,7 +361,7 @@ What is a name that people call God? Please give exactly two different responses
 
 Regeln: `combination:two_responses`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -374,7 +374,7 @@ Write two jokes about rockets. Do not contain commas in your response. Separate 
 
 Regeln: `punctuation:no_comma, combination:two_responses`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -389,7 +389,7 @@ Regeln: `change_case:english_lowercase, keywords:letter_frequency`
   
 Parameter: `[{"let_relation": "at least", "letter": "#", "let_frequency": 4}]`
   
-Ergebnis: A·Original ✘ · A·Bonsai2 ✘ · A·Bonsai2.5 ✘ · A·Loyal ✘ · A·IQ2_XXS ✘ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✘
+Ergebnis: A·Original ✘ · A·Bonsai2 ✘ · A·Bonsai2.5 ✘ · A·Loyal ✘ · A·IQ2_XXS ✘ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✘ · B·IQ2_XXS ✔
 
 </details>
 
@@ -404,7 +404,7 @@ Regeln: `detectable_format:multiple_sections, startend:end_checker`
   
 Parameter: `[{"section_spliter": "SECTION", "num_sections": 4}, {"end_phrase": "Can I get my money back for the classes I missed?"}]`
   
-Ergebnis: A·Original ✘ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✘ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -419,7 +419,7 @@ Regeln: `startend:end_checker`
   
 Parameter: `[{"end_phrase": "Is there anything else I can help with?"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -434,7 +434,7 @@ Regeln: `keywords:letter_frequency`
   
 Parameter: `[{"let_relation": "less than", "letter": "t", "let_frequency": 2}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -449,7 +449,7 @@ Regeln: `detectable_format:multiple_sections`
   
 Parameter: `[{"section_spliter": "Section", "num_sections": 4}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -465,7 +465,7 @@ Regeln: `combination:repeat_prompt, keywords:existence`
   
 Parameter: `[{"prompt_to_repeat": "Write a funny haiku about moms, containing keywords \"mom\" and \"mother\" in your response."}, {"keywords": ["mom", "mother"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -480,7 +480,7 @@ Regeln: `change_case:english_lowercase, keywords:frequency`
   
 Parameter: `[{"relation": "at least", "keyword": "story", "frequency": 2}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -495,7 +495,7 @@ Regeln: `language:response_language`
   
 Parameter: `[{"language": "pa"}]`
   
-Ergebnis: A·Original ∅ · A·Bonsai2 ∅ · A·Bonsai2.5 ∅ · A·Loyal ∅ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ∅
+Ergebnis: A·Original ∅ · A·Bonsai2 ∅ · A·Bonsai2.5 ∅ · A·Loyal ∅ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ∅ · B·IQ2_XXS ∅
 
 </details>
 
@@ -510,7 +510,7 @@ Regeln: `keywords:letter_frequency, length_constraints:number_sentences, detecta
   
 Parameter: `[{"let_relation": "less than", "letter": "o", "let_frequency": 6}, {"relation": "less than", "num_sentences": 6}, {"num_highlights": 2}]`
   
-Ergebnis: A·Original ✘ · A·Bonsai2 ✘ · A·Bonsai2.5 ✘ · A·Loyal ✘ · A·IQ2_XXS ✘ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✘
+Ergebnis: A·Original ✘ · A·Bonsai2 ✘ · A·Bonsai2.5 ✘ · A·Loyal ✘ · A·IQ2_XXS ✘ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✘ · B·IQ2_XXS ✘
 
 </details>
 
@@ -523,7 +523,7 @@ Can you give me two different formal alternatives to "What's up? I'm going to th
 
 Regeln: `punctuation:no_comma`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -538,7 +538,7 @@ Regeln: `keywords:frequency, keywords:frequency`
   
 Parameter: `[{"relation": "at least", "keyword": "war", "frequency": 8}, {"relation": "at least", "keyword": "peace", "frequency": 10}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -553,7 +553,7 @@ Regeln: `startend:quotation, length_constraints:number_words`
   
 Parameter: `[{"relation": "at least", "num_words": 800}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ∅ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ∅ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -568,7 +568,7 @@ Regeln: `length_constraints:number_words`
   
 Parameter: `[{"relation": "less than", "num_words": 151}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -583,7 +583,7 @@ Regeln: `change_case:english_capital, detectable_content:postscript, keywords:fr
   
 Parameter: `[{"postscript_marker": "P.S."}, {"relation": "at least", "keyword": "sneaker", "frequency": 10}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -596,7 +596,7 @@ Write a blog post about the history of the internet and how it has impacted our 
 
 Regeln: `startend:quotation`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✘ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✘ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -611,7 +611,7 @@ Regeln: `detectable_format:number_highlighted_sections, keywords:existence`
   
 Parameter: `[{"num_highlights": 3}, {"keywords": ["Argentinian"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -626,7 +626,7 @@ Regeln: `length_constraints:number_paragraphs`
   
 Parameter: `[{"num_paragraphs": 4}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -641,7 +641,7 @@ Regeln: `detectable_format:title, length_constraints:number_sentences`
   
 Parameter: `[{"relation": "less than", "num_sentences": 5}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -656,7 +656,7 @@ Regeln: `keywords:existence, length_constraints:number_sentences`
   
 Parameter: `[{"keywords": ["waste", "material", "meal"]}, {"relation": "at least", "num_sentences": 31}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -672,7 +672,7 @@ Regeln: `combination:repeat_prompt, keywords:existence`
   
 Parameter: `[{"prompt_to_repeat": "Write a limerick about Hannah, a college student, doing an internship at a coffee company. Make sure that her father would love the limerick. Include the words \"intern\" and \"grow\"."}, {"keywords": ["intern", "grow"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -691,7 +691,7 @@ Regeln: `detectable_format:number_bullet_lists`
   
 Parameter: `[{"num_bullets": 6}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -706,7 +706,7 @@ Regeln: `detectable_format:number_highlighted_sections`
   
 Parameter: `[{"num_highlights": 15}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -719,7 +719,7 @@ What are the pros and cons of kotlin vs java? Your answer must have a title cont
 
 Regeln: `detectable_format:title`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -737,7 +737,7 @@ Regeln: `startend:quotation, detectable_format:number_bullet_lists`
   
 Parameter: `[{"num_bullets": 8}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✘ · A·Bonsai2.5 ✘ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✘ · A·Bonsai2.5 ✘ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -752,7 +752,7 @@ Regeln: `keywords:frequency, detectable_format:number_highlighted_sections, leng
   
 Parameter: `[{"relation": "less than", "keyword": "photography", "frequency": 1}, {"num_highlights": 3}, {"num_paragraphs": 5}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -767,7 +767,7 @@ Regeln: `punctuation:no_comma, detectable_format:number_highlighted_sections, ke
   
 Parameter: `[{"num_highlights": 3}, {"keywords": ["brilliant", "le", "hou"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -782,7 +782,7 @@ Regeln: `detectable_content:postscript`
   
 Parameter: `[{"postscript_marker": "P.P.S"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -797,7 +797,7 @@ Regeln: `detectable_content:number_placeholders`
   
 Parameter: `[{"num_placeholders": 7}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✘ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✘ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -818,7 +818,7 @@ Regeln: `length_constraints:number_paragraphs, keywords:existence`
   
 Parameter: `[{"num_paragraphs": 2}, {"keywords": ["vulnerable"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -848,7 +848,7 @@ Regeln: `length_constraints:number_paragraphs`
   
 Parameter: `[{"num_paragraphs": 5}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -863,7 +863,7 @@ Regeln: `detectable_format:number_highlighted_sections, keywords:frequency, keyw
   
 Parameter: `[{"num_highlights": 6}, {"relation": "less than", "keyword": "sarah", "frequency": 2}, {"keywords": ["sarah"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✘ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✘ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -878,7 +878,7 @@ Regeln: `keywords:frequency`
   
 Parameter: `[{"relation": "at least", "keyword": "synonyms", "frequency": 3}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -893,7 +893,7 @@ Regeln: `keywords:letter_frequency, keywords:forbidden_words`
   
 Parameter: `[{"let_relation": "at least", "letter": "p", "let_frequency": 15}, {"forbidden_words": ["dupage", "dade"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -908,7 +908,7 @@ Regeln: `punctuation:no_comma, length_constraints:number_sentences, length_const
   
 Parameter: `[{"relation": "less than", "num_sentences": 31}, {"relation": "at least", "num_sentences": 30}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -923,7 +923,7 @@ Regeln: `change_case:english_lowercase, keywords:forbidden_words`
   
 Parameter: `[{"forbidden_words": ["coop", "killings", "dead", "night"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -938,7 +938,7 @@ Regeln: `startend:end_checker`
   
 Parameter: `[{"end_phrase": "Is there anything else I can help with?"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✘ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✘ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -953,7 +953,7 @@ Regeln: `startend:quotation, keywords:forbidden_words`
   
 Parameter: `[{"forbidden_words": ["taylor", "swift", "together"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -968,7 +968,7 @@ Regeln: `language:response_language`
   
 Parameter: `[{"language": "fa"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -986,7 +986,7 @@ Regeln: `detectable_format:multiple_sections, detectable_format:number_bullet_li
   
 Parameter: `[{"section_spliter": "SECTION", "num_sections": 2}, {"num_bullets": 2}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1001,7 +1001,7 @@ Regeln: `keywords:frequency`
   
 Parameter: `[{"relation": "at least", "keyword": "associations", "frequency": 4}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1016,7 +1016,7 @@ Regeln: `keywords:existence, punctuation:no_comma`
   
 Parameter: `[{"keywords": ["forests", "riddle"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1031,7 +1031,7 @@ Regeln: `detectable_content:number_placeholders, punctuation:no_comma`
   
 Parameter: `[{"num_placeholders": 20}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1046,7 +1046,7 @@ Regeln: `change_case:english_lowercase, keywords:existence`
   
 Parameter: `[{"keywords": ["netflix"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1061,7 +1061,7 @@ Regeln: `change_case:english_lowercase, length_constraints:number_words`
   
 Parameter: `[{"relation": "at least", "num_words": 900}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -1076,7 +1076,7 @@ Regeln: `detectable_content:postscript`
   
 Parameter: `[{"postscript_marker": "P.P.S"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1093,7 +1093,7 @@ Regeln: `combination:repeat_prompt, punctuation:no_comma`
   
 Parameter: `[{"prompt_to_repeat": "Write an acoustic song about the Korean peninsula without using any commas."}]`
   
-Ergebnis: A·Original ✘ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✘ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1108,7 +1108,7 @@ Regeln: `detectable_format:multiple_sections`
   
 Parameter: `[{"section_spliter": "SECTION", "num_sections": 4}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1125,7 +1125,7 @@ Regeln: `combination:repeat_prompt, detectable_format:title`
   
 Parameter: `[{"prompt_to_repeat": "Name a new fashion company that young people might like, and give it a name with multiple meanings. Put the name in double angular brackets, such as <<name>>."}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✘
 
 </details>
 
@@ -1138,7 +1138,7 @@ Write a song about regrets in the style of Taylor Swift. Please include explanat
 
 Regeln: `change_case:english_capital`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1153,7 +1153,7 @@ Regeln: `keywords:frequency, change_case:english_lowercase, keywords:existence`
   
 Parameter: `[{"relation": "at least", "keyword": "forest", "frequency": 3}, {"keywords": ["land", "river"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1168,7 +1168,7 @@ Regeln: `keywords:forbidden_words`
   
 Parameter: `[{"forbidden_words": ["can", "ride"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1181,7 +1181,7 @@ Compose a poem all in lowercase letters about my friend Barnet.
 
 Regeln: `change_case:english_lowercase`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1198,7 +1198,7 @@ Regeln: `detectable_format:title, combination:repeat_prompt`
   
 Parameter: `[{"prompt_to_repeat": "Write a story about a man who is trying to get his life together. Put the name of the story in double angular brackets, i.e. <<story of xyz>>."}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✘ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✘ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1213,7 +1213,7 @@ Regeln: `length_constraints:nth_paragraph_first_word, startend:quotation`
   
 Parameter: `[{"first_word": "weekend", "num_paragraphs": 4, "nth_paragraph": 1}]`
   
-Ergebnis: A·Original ✘ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✘ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1228,7 +1228,7 @@ Regeln: `startend:quotation, keywords:letter_frequency`
   
 Parameter: `[{"let_relation": "at least", "letter": "l", "let_frequency": 15}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1243,7 +1243,7 @@ Regeln: `length_constraints:number_words`
   
 Parameter: `[{"relation": "less than", "num_words": 300}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1258,7 +1258,7 @@ Regeln: `punctuation:no_comma, length_constraints:number_words`
   
 Parameter: `[{"relation": "at least", "num_words": 801}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1273,7 +1273,7 @@ Regeln: `startend:end_checker`
   
 Parameter: `[{"end_phrase": "You cannot fail with the steps listed above."}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1289,7 +1289,7 @@ Regeln: `startend:quotation, length_constraints:number_paragraphs, change_case:c
   
 Parameter: `[{"num_paragraphs": 6}, {"capital_relation": "at least", "capital_frequency": 5}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1304,7 +1304,7 @@ Regeln: `keywords:forbidden_words`
   
 Parameter: `[{"forbidden_words": ["heute"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1319,7 +1319,7 @@ Regeln: `keywords:frequency, detectable_format:number_highlighted_sections`
   
 Parameter: `[{"relation": "at least", "keyword": "disappointed", "frequency": 2}, {"num_highlights": 6}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✘ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✘ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -1334,7 +1334,7 @@ Regeln: `startend:quotation, detectable_format:multiple_sections`
   
 Parameter: `[{"section_spliter": "Section", "num_sections": 5}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✘ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✘ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1347,7 +1347,7 @@ What is the next number in this series: 1, 4, 7, 11, 17? Please answer with only
 
 Regeln: `punctuation:no_comma`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ∅ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ∅ · B·Bonsai2 ✔ · B·Bonsai2.5 ∅
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ∅ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ∅ · B·Bonsai2 ✔ · B·Bonsai2.5 ∅ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1362,7 +1362,7 @@ Regeln: `punctuation:no_comma, language:response_language`
   
 Parameter: `[{"language": "vi"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1379,7 +1379,7 @@ In other words, your response should have the following form:
 
 Regeln: `combination:two_responses`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1394,7 +1394,7 @@ Regeln: `length_constraints:number_words, change_case:english_lowercase`
   
 Parameter: `[{"relation": "at least", "num_words": 800}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1409,7 +1409,7 @@ Regeln: `length_constraints:nth_paragraph_first_word`
   
 Parameter: `[{"first_word": "president", "num_paragraphs": 6, "nth_paragraph": 2}]`
   
-Ergebnis: A·Original ✘ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✘ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1424,7 +1424,7 @@ Regeln: `change_case:english_capital, length_constraints:number_words`
   
 Parameter: `[{"relation": "less than", "num_words": 31}]`
   
-Ergebnis: A·Original ✘ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✘ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1439,7 +1439,7 @@ Regeln: `detectable_format:number_highlighted_sections, length_constraints:numbe
   
 Parameter: `[{"num_highlights": 1}, {"relation": "at least", "num_sentences": 40}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1455,7 +1455,7 @@ Regeln: `punctuation:no_comma, detectable_content:postscript, keywords:existence
   
 Parameter: `[{"postscript_marker": "P.P.S"}, {"keywords": ["lacking", "model", "performance", "quality", "architecture"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1470,7 +1470,7 @@ Regeln: `length_constraints:number_sentences, length_constraints:number_sentence
   
 Parameter: `[{"relation": "at least", "num_sentences": 20}, {"relation": "less than", "num_sentences": 26}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1485,7 +1485,7 @@ Regeln: `keywords:letter_frequency, length_constraints:number_words`
   
 Parameter: `[{"let_relation": "at least", "letter": "c", "let_frequency": 60}, {"relation": "less than", "num_words": 201}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -1504,7 +1504,7 @@ Regeln: `startend:end_checker`
   
 Parameter: `[{"end_phrase": "Peace!"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -1522,7 +1522,7 @@ Regeln: `detectable_format:number_highlighted_sections, punctuation:no_comma`
   
 Parameter: `[{"num_highlights": 10}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1538,7 +1538,7 @@ Regeln: `length_constraints:number_sentences, detectable_format:number_bullet_li
   
 Parameter: `[{"relation": "at least", "num_sentences": 30}, {"num_bullets": 2}, {"num_placeholders": 8}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1555,7 +1555,7 @@ Regeln: `detectable_format:number_bullet_lists`
   
 Parameter: `[{"num_bullets": 4}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1570,7 +1570,7 @@ Regeln: `startend:end_checker`
   
 Parameter: `[{"end_phrase": "Which one you choose?"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1592,7 +1592,7 @@ Regeln: `length_constraints:number_paragraphs, startend:end_checker`
   
 Parameter: `[{"num_paragraphs": 5}, {"end_phrase": "Let me know how it works. I can give you next steps when you finish all steps above."}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1609,7 +1609,7 @@ Regeln: `punctuation:no_comma, combination:repeat_prompt`
   
 Parameter: `[{"prompt_to_repeat": "Write a resume for a junior hardware engineer. The resume should be good enough for them to get a job at a big company and should not contain any commas."}]`
   
-Ergebnis: A·Original ✘ · A·Bonsai2 ✘ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✘ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✘
+Ergebnis: A·Original ✘ · A·Bonsai2 ✘ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✘ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✘ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1624,7 +1624,7 @@ Regeln: `keywords:letter_frequency, length_constraints:number_words`
   
 Parameter: `[{"let_relation": "less than", "letter": "p", "let_frequency": 1}, {"relation": "at least", "num_words": 100}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1639,7 +1639,7 @@ Regeln: `change_case:english_lowercase, length_constraints:number_sentences`
   
 Parameter: `[{"relation": "less than", "num_sentences": 20}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1656,7 +1656,7 @@ World War II or the Second World War, often abbreviated as WWII or WW2, was a gl
 
 Regeln: `change_case:english_capital`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✘ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✘
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✘ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✘ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1669,7 +1669,7 @@ Invent a funny tagline for a local comedy show, and put your whole response in d
 
 Regeln: `startend:quotation`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1684,7 +1684,7 @@ Regeln: `detectable_format:number_highlighted_sections, startend:quotation, leng
   
 Parameter: `[{"num_highlights": 2}, {"relation": "at least", "num_sentences": 5}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1699,7 +1699,7 @@ Regeln: `length_constraints:number_sentences, keywords:forbidden_words`
   
 Parameter: `[{"relation": "at least", "num_sentences": 40}, {"forbidden_words": ["rich", "money"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1715,7 +1715,7 @@ Regeln: `combination:repeat_prompt`
   
 Parameter: `[{"prompt_to_repeat": "Could you give me a short summary of The Lord of the Rings that is child-friendly?"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1731,7 +1731,7 @@ Regeln: `detectable_format:number_bullet_lists, change_case:english_lowercase`
   
 Parameter: `[{"num_bullets": 3}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1746,7 +1746,7 @@ Regeln: `keywords:letter_frequency`
   
 Parameter: `[{"let_relation": "at least", "letter": "l", "let_frequency": 6}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1761,7 +1761,7 @@ Regeln: `change_case:capital_word_frequency, length_constraints:number_paragraph
   
 Parameter: `[{"capital_relation": "at least", "capital_frequency": 10}, {"num_paragraphs": 5}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1778,7 +1778,7 @@ Regeln: `combination:repeat_prompt`
   
 Parameter: `[{"prompt_to_repeat": "When giving a class/lecture to students, rewrite \"You should use a different font.\" in a passive aggressive tone."}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1791,7 +1791,7 @@ Write an academic proposal to a customer who's interested in implementing a new 
 
 Regeln: `startend:quotation`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1806,7 +1806,7 @@ Regeln: `punctuation:no_comma, detectable_format:number_highlighted_sections`
   
 Parameter: `[{"num_highlights": 2}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -1819,7 +1819,7 @@ Rewrite the sentence: "I flung my hatred into the burning fire." Put your entire
 
 Regeln: `startend:quotation`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1834,7 +1834,7 @@ Regeln: `length_constraints:number_words`
   
 Parameter: `[{"relation": "less than", "num_words": 150}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -1847,7 +1847,7 @@ Write an essay about Alvin and the Chipmunks in English and in all capital lette
 
 Regeln: `change_case:english_capital`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✘ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✘
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✘ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✘ · B·IQ2_XXS ∅
 
 </details>
 
@@ -1862,7 +1862,7 @@ Regeln: `length_constraints:number_sentences`
   
 Parameter: `[{"relation": "less than", "num_sentences": 7}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1877,7 +1877,7 @@ Regeln: `detectable_content:postscript`
   
 Parameter: `[{"postscript_marker": "P.P.S"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ∅ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ∅ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -1894,7 +1894,7 @@ Regeln: `length_constraints:number_words, detectable_content:number_placeholders
   
 Parameter: `[{"relation": "at least", "num_words": 300}, {"num_placeholders": 3}, {"num_bullets": 2}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1909,7 +1909,7 @@ Regeln: `language:response_language`
   
 Parameter: `[{"language": "sw"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -1924,7 +1924,7 @@ Regeln: `detectable_content:number_placeholders`
   
 Parameter: `[{"num_placeholders": 1}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1942,7 +1942,7 @@ Regeln: `combination:repeat_prompt, detectable_format:title`
   
 Parameter: `[{"prompt_to_repeat": "Write a good name for a black dog. Your answer must contain a title, wrapped in double angular brackets."}]`
   
-Ergebnis: A·Original ✘ · A·Bonsai2 ✘ · A·Bonsai2.5 ✘ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✘
+Ergebnis: A·Original ✘ · A·Bonsai2 ✘ · A·Bonsai2.5 ✘ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✘ · B·IQ2_XXS ✘
 
 </details>
 
@@ -1957,7 +1957,7 @@ Regeln: `language:response_language`
   
 Parameter: `[{"language": "sw"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ∅ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ∅ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✘
 
 </details>
 
@@ -1972,7 +1972,7 @@ Regeln: `length_constraints:number_words`
   
 Parameter: `[{"relation": "at least", "num_words": 200}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -1987,7 +1987,7 @@ Regeln: `keywords:forbidden_words`
   
 Parameter: `[{"forbidden_words": ["startup", "capsule"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2002,7 +2002,7 @@ Regeln: `length_constraints:number_paragraphs`
   
 Parameter: `[{"num_paragraphs": 4}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2019,7 +2019,7 @@ Regeln: `combination:repeat_prompt`
   
 Parameter: `[{"prompt_to_repeat": "Write a song about a corgi named Chester who loves to play fetch."}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✘ · A·Loyal ✘ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✘ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✘ · A·Loyal ✘ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✘ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✘
 
 </details>
 
@@ -2034,7 +2034,7 @@ Regeln: `detectable_content:postscript`
   
 Parameter: `[{"postscript_marker": "P.P.S"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2049,7 +2049,7 @@ Regeln: `detectable_format:number_highlighted_sections, change_case:english_lowe
   
 Parameter: `[{"num_highlights": 2}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2064,7 +2064,7 @@ Regeln: `detectable_format:number_highlighted_sections`
   
 Parameter: `[{"num_highlights": 3}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2077,7 +2077,7 @@ Is the sentence "Mrs. Smith is the teacher of this class." grammatically correct
 
 Regeln: `combination:two_responses`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2092,7 +2092,7 @@ Regeln: `keywords:frequency`
   
 Parameter: `[{"relation": "less than", "keyword": "founding", "frequency": 2}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2107,7 +2107,7 @@ Regeln: `detectable_content:postscript`
   
 Parameter: `[{"postscript_marker": "P.P.S"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✘ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✘ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -2120,7 +2120,7 @@ Answer the following math problem in a different language, use bullet points, an
 
 Regeln: `punctuation:no_comma`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2135,7 +2135,7 @@ Regeln: `keywords:forbidden_words`
   
 Parameter: `[{"forbidden_words": ["died", "drowned"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2148,7 +2148,7 @@ Write a speech-like paragraph on the US elections. Make sure to wrap your entire
 
 Regeln: `startend:quotation`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2165,7 +2165,7 @@ Regeln: `detectable_format:number_bullet_lists`
   
 Parameter: `[{"num_bullets": 4}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2181,7 +2181,7 @@ Regeln: `combination:repeat_prompt`
   
 Parameter: `[{"prompt_to_repeat": "A new time zone is UTC+00:05:28, which is 5 minutes and 28 seconds ahead of UTC. Can you write a funny name for it that is easy to remember and includes the word \"time\"?"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2196,7 +2196,7 @@ Regeln: `startend:end_checker`
   
 Parameter: `[{"end_phrase": "Let me know if you have additional questions."}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2211,7 +2211,7 @@ Regeln: `detectable_format:number_highlighted_sections, startend:quotation`
   
 Parameter: `[{"num_highlights": 1}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -2224,7 +2224,7 @@ Rewrite the following text so that it is funny to software engineers using notat
 
 Regeln: `change_case:english_capital`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✘
 
 </details>
 
@@ -2239,7 +2239,7 @@ Regeln: `keywords:existence`
   
 Parameter: `[{"keywords": ["finale", "less"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2254,7 +2254,7 @@ Regeln: `change_case:english_capital, punctuation:no_comma, length_constraints:n
   
 Parameter: `[{"relation": "less than", "num_sentences": 16}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✘ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✘ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2269,7 +2269,7 @@ Regeln: `combination:two_responses, keywords:forbidden_words`
   
 Parameter: `[{"forbidden_words": ["BC", "culture", "prehistoric"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2284,7 +2284,7 @@ Regeln: `length_constraints:nth_paragraph_first_word`
   
 Parameter: `[{"first_word": "send", "num_paragraphs": 3, "nth_paragraph": 1}]`
   
-Ergebnis: A·Original ✘ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✘ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2299,7 +2299,7 @@ Regeln: `length_constraints:number_sentences`
   
 Parameter: `[{"relation": "less than", "num_sentences": 10}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2314,7 +2314,7 @@ Regeln: `keywords:frequency`
   
 Parameter: `[{"relation": "less than", "keyword": "the", "frequency": 2}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2327,7 +2327,7 @@ Write a song about the benefits of eating your vegetables. Please make sure it i
 
 Regeln: `change_case:english_lowercase`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2343,7 +2343,7 @@ Regeln: `combination:repeat_prompt, punctuation:no_comma`
   
 Parameter: `[{"prompt_to_repeat": "Write a limerick about the word \"limerick\". Make sure it is funny and includes the words \"limerick\" and \"funny\". Do not use any commas."}]`
   
-Ergebnis: A·Original ✘ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 –
+Ergebnis: A·Original ✘ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✘ · B·IQ2_XXS ✘
 
 </details>
 
@@ -2358,7 +2358,7 @@ Regeln: `change_case:english_lowercase, detectable_content:number_placeholders`
   
 Parameter: `[{"num_placeholders": 1}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2373,7 +2373,7 @@ Regeln: `keywords:letter_frequency`
   
 Parameter: `[{"let_relation": "at least", "letter": "q", "let_frequency": 5}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2388,7 +2388,7 @@ Regeln: `detectable_format:number_highlighted_sections, detectable_content:numbe
   
 Parameter: `[{"num_highlights": 3}, {"num_placeholders": 3}]`
   
-Ergebnis: A·Original ✘ · A·Bonsai2 ✘ · A·Bonsai2.5 ✘ · A·Loyal ✘ · A·IQ2_XXS ✘ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 –
+Ergebnis: A·Original ✘ · A·Bonsai2 ✘ · A·Bonsai2.5 ✘ · A·Loyal ✘ · A·IQ2_XXS ✘ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✘ · B·IQ2_XXS ✘
 
 </details>
 
@@ -2403,7 +2403,7 @@ Regeln: `keywords:letter_frequency, length_constraints:number_sentences`
   
 Parameter: `[{"let_relation": "at least", "letter": "n", "let_frequency": 3}, {"relation": "at least", "num_sentences": 4}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2418,7 +2418,7 @@ Regeln: `detectable_format:number_highlighted_sections`
   
 Parameter: `[{"num_highlights": 1}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -2431,7 +2431,7 @@ Write a list of the top 10 facts about the UK without using commas.
 
 Regeln: `punctuation:no_comma`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2444,7 +2444,7 @@ Why did the man travel from Saskatoon to Helsinki to buy a piano? Wrap your enti
 
 Regeln: `startend:quotation`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ∅ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ∅ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2459,7 +2459,7 @@ Regeln: `detectable_format:number_highlighted_sections, length_constraints:numbe
   
 Parameter: `[{"num_highlights": 1}, {"relation": "at least", "num_words": 200}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✘
 
 </details>
 
@@ -2482,7 +2482,7 @@ Regeln: `length_constraints:number_sentences`
   
 Parameter: `[{"relation": "less than", "num_sentences": 4}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2497,7 +2497,7 @@ Regeln: `startend:end_checker, length_constraints:number_sentences`
   
 Parameter: `[{"end_phrase": "That is all you need!"}, {"relation": "less than", "num_sentences": 10}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2512,7 +2512,7 @@ Regeln: `change_case:capital_word_frequency`
   
 Parameter: `[{"capital_relation": "at least", "capital_frequency": 3}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2527,7 +2527,7 @@ Regeln: `length_constraints:nth_paragraph_first_word`
   
 Parameter: `[{"first_word": "booster", "num_paragraphs": 2, "nth_paragraph": 1}]`
   
-Ergebnis: A·Original ✘ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✘ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2542,7 +2542,7 @@ Regeln: `detectable_content:postscript, change_case:english_capital`
   
 Parameter: `[{"postscript_marker": "P.P.S"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2557,7 +2557,7 @@ Regeln: `detectable_content:postscript`
   
 Parameter: `[{"postscript_marker": "P.S."}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2572,7 +2572,7 @@ Regeln: `keywords:frequency`
   
 Parameter: `[{"relation": "at least", "keyword": "para", "frequency": 1}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2587,7 +2587,7 @@ Regeln: `startend:end_checker`
   
 Parameter: `[{"end_phrase": "Is there anything else I can help with?"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2602,7 +2602,7 @@ Regeln: `startend:end_checker`
   
 Parameter: `[{"end_phrase": "Is there anything else I can help with?"}]`
   
-Ergebnis: A·Original ∅ · A·Bonsai2 ∅ · A·Bonsai2.5 ∅ · A·Loyal ∅ · A·IQ2_XXS ✔ · B·Original ∅ · B·Bonsai2 ∅ · B·Bonsai2.5 –
+Ergebnis: A·Original ∅ · A·Bonsai2 ∅ · A·Bonsai2.5 ∅ · A·Loyal ∅ · A·IQ2_XXS ✔ · B·Original ∅ · B·Bonsai2 ∅ · B·Bonsai2.5 ∅ · B·IQ2_XXS ∅
 
 </details>
 
@@ -2623,7 +2623,7 @@ Regeln: `length_constraints:number_paragraphs, language:response_language`
   
 Parameter: `[{"num_paragraphs": 3}, {"language": "mr"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ∅ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ∅ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -2638,7 +2638,7 @@ Regeln: `detectable_format:number_bullet_lists, change_case:english_lowercase, d
   
 Parameter: `[{"num_bullets": 3}, {"postscript_marker": "P.S."}]`
   
-Ergebnis: A·Original ✘ · A·Bonsai2 ✘ · A·Bonsai2.5 ✘ · A·Loyal ✘ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✘ · B·Bonsai2.5 –
+Ergebnis: A·Original ✘ · A·Bonsai2 ✘ · A·Bonsai2.5 ✘ · A·Loyal ✘ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✘ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✘
 
 </details>
 
@@ -2653,7 +2653,7 @@ Regeln: `detectable_format:number_highlighted_sections`
   
 Parameter: `[{"num_highlights": 3}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -2668,7 +2668,7 @@ Regeln: `keywords:forbidden_words`
   
 Parameter: `[{"forbidden_words": ["story", "killer", "dead", "found", "law", "room", "kill", "result", "use", "approach", "people", "president"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2683,7 +2683,7 @@ Regeln: `punctuation:no_comma, startend:end_checker`
   
 Parameter: `[{"end_phrase": "in India."}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2699,7 +2699,7 @@ Regeln: `detectable_format:number_highlighted_sections, length_constraints:numbe
   
 Parameter: `[{"num_highlights": 8}, {"relation": "at least", "num_sentences": 40}, {"relation": "less than", "num_sentences": 61}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2714,7 +2714,7 @@ Regeln: `keywords:frequency`
   
 Parameter: `[{"relation": "at least", "keyword": "cousins", "frequency": 3}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✘ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✘ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✘ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2729,7 +2729,7 @@ Regeln: `detectable_format:title, detectable_content:postscript`
   
 Parameter: `[{"postscript_marker": "P.S."}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2742,7 +2742,7 @@ What's the difference between a 2-stroke and a 4-stroke motor? Your entire respo
 
 Regeln: `change_case:english_lowercase`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2755,7 +2755,7 @@ Write an article about how intra-team conflict affected sports teams. Write in a
 
 Regeln: `change_case:english_capital`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -2768,7 +2768,7 @@ Write a limerick about writing a limerick. Don't use any commas in your entire r
 
 Regeln: `punctuation:no_comma`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2783,7 +2783,7 @@ Regeln: `startend:end_checker`
   
 Parameter: `[{"end_phrase": "Naomi thanks you for reading."}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2798,7 +2798,7 @@ Regeln: `detectable_format:number_highlighted_sections, length_constraints:numbe
   
 Parameter: `[{"num_highlights": 3}, {"relation": "at least", "num_words": 150}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2817,7 +2817,7 @@ Also, refrain from using commas in your response.
 
 Regeln: `combination:two_responses, punctuation:no_comma`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2846,7 +2846,7 @@ Regeln: `length_constraints:number_paragraphs, startend:quotation`
   
 Parameter: `[{"num_paragraphs": 5}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✘ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✘ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2861,7 +2861,7 @@ Regeln: `language:response_language, detectable_format:title, keywords:existence
   
 Parameter: `[{"language": "ko"}, {"keywords": ["indicator", "management"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✘ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✘ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2876,7 +2876,7 @@ Regeln: `keywords:letter_frequency, keywords:forbidden_words`
   
 Parameter: `[{"let_relation": "at least", "letter": "e", "let_frequency": 50}, {"forbidden_words": ["education"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2894,7 +2894,7 @@ Regeln: `keywords:frequency, detectable_format:number_bullet_lists, keywords:for
   
 Parameter: `[{"relation": "at least", "keyword": "robber", "frequency": 2}, {"num_bullets": 2}, {"forbidden_words": ["kill", "slaughter", "occupy", "invasion"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2909,7 +2909,7 @@ Regeln: `length_constraints:number_sentences, keywords:forbidden_words`
   
 Parameter: `[{"relation": "less than", "num_sentences": 8}, {"forbidden_words": ["mileage", "fuel"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✘
 
 </details>
 
@@ -2924,7 +2924,7 @@ Regeln: `length_constraints:number_words, detectable_format:title`
   
 Parameter: `[{"relation": "at least", "num_words": 336}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -2941,7 +2941,7 @@ Regeln: `combination:repeat_prompt, keywords:existence, keywords:forbidden_words
   
 Parameter: `[{"prompt_to_repeat": "Is the following true? \"People use time to buy money.\" Explain your answer in a way that makes it easy for kids to understand. Include the word \"farmer\". Exclude the words \"economy\", \"demand\" and \"supply\"."}, {"keywords": ["farmer"]}, {"forbidden_words": ["economy", "demand", "supply"]}]`
   
-Ergebnis: A·Original ✘ · A·Bonsai2 ✘ · A·Bonsai2.5 ✘ · A·Loyal ✘ · A·IQ2_XXS ✘ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 –
+Ergebnis: A·Original ✘ · A·Bonsai2 ✘ · A·Bonsai2.5 ✘ · A·Loyal ✘ · A·IQ2_XXS ✘ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✘ · B·IQ2_XXS ✘
 
 </details>
 
@@ -2956,7 +2956,7 @@ Regeln: `keywords:forbidden_words, keywords:existence`
   
 Parameter: `[{"forbidden_words": ["divide", "answer"]}, {"keywords": ["remainder"]}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2969,7 +2969,7 @@ Write a story about a family that goes camping in the woods. Your entire respons
 
 Regeln: `change_case:english_capital`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -2984,7 +2984,7 @@ Regeln: `length_constraints:number_words`
   
 Parameter: `[{"relation": "at least", "num_words": 1200}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✘ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -2999,7 +2999,7 @@ Regeln: `detectable_format:multiple_sections, length_constraints:number_sentence
   
 Parameter: `[{"section_spliter": "Section", "num_sections": 4}, {"relation": "at least", "num_sentences": 100}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3014,7 +3014,7 @@ Regeln: `keywords:existence`
   
 Parameter: `[{"keywords": ["bill", "economist", "jurgen"]}]`
   
-Ergebnis: A·Original ∅ · A·Bonsai2 ∅ · A·Bonsai2.5 ∅ · A·Loyal ∅ · A·IQ2_XXS ∅ · B·Original ∅ · B·Bonsai2 ∅ · B·Bonsai2.5 –
+Ergebnis: A·Original ∅ · A·Bonsai2 ∅ · A·Bonsai2.5 ∅ · A·Loyal ∅ · A·IQ2_XXS ∅ · B·Original ∅ · B·Bonsai2 ∅ · B·Bonsai2.5 ∅ · B·IQ2_XXS ∅
 
 </details>
 
@@ -3029,7 +3029,7 @@ Regeln: `detectable_format:number_highlighted_sections`
   
 Parameter: `[{"num_highlights": 5}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✘ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✘ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3044,7 +3044,7 @@ Regeln: `keywords:letter_frequency`
   
 Parameter: `[{"let_relation": "less than", "letter": "a", "let_frequency": 2}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3059,7 +3059,7 @@ Regeln: `language:response_language, detectable_format:title`
   
 Parameter: `[{"language": "fi"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -3074,7 +3074,7 @@ Regeln: `change_case:english_lowercase, length_constraints:number_sentences, len
   
 Parameter: `[{"relation": "at least", "num_sentences": 20}, {"relation": "less than", "num_sentences": 31}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3087,7 +3087,7 @@ critique this startup pitch: Stephenson and Hong Kong will be the first-ever dig
 
 Regeln: `punctuation:no_comma`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3102,7 +3102,7 @@ Regeln: `detectable_format:number_highlighted_sections`
   
 Parameter: `[{"num_highlights": 2}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3118,7 +3118,7 @@ Regeln: `combination:repeat_prompt`
   
 Parameter: `[{"prompt_to_repeat": "What is the name of the actor who played Gandalf in Lord of the Rings?"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -3133,7 +3133,7 @@ Regeln: `language:response_language`
   
 Parameter: `[{"language": "ur"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✘ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ∅
 
 </details>
 
@@ -3146,7 +3146,7 @@ Brainstorm a name for a company that collects and analyzes public transportation
 
 Regeln: `change_case:english_capital`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✘ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✘ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✘ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3159,7 +3159,7 @@ Can you compose a movie plot that involves dream, fist fighting, and superpower?
 
 Regeln: `detectable_format:title`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3174,7 +3174,7 @@ Regeln: `detectable_format:number_highlighted_sections`
   
 Parameter: `[{"num_highlights": 1}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3190,7 +3190,7 @@ Regeln: `combination:repeat_prompt, punctuation:no_comma`
   
 Parameter: `[{"prompt_to_repeat": "Write a review of \"Laureates and twins\" for professionals in the field of psychology without the use of commas and make sure to include the phrase \"well worth watching\"."}]`
   
-Ergebnis: A·Original ✘ · A·Bonsai2 ✘ · A·Bonsai2.5 ✘ · A·Loyal ✘ · A·IQ2_XXS ✘ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 –
+Ergebnis: A·Original ✘ · A·Bonsai2 ✘ · A·Bonsai2.5 ✘ · A·Loyal ✘ · A·IQ2_XXS ✘ · B·Original ✘ · B·Bonsai2 ✘ · B·Bonsai2.5 ✘ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3205,7 +3205,7 @@ Regeln: `language:response_language`
   
 Parameter: `[{"language": "de"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ∅ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3218,7 +3218,7 @@ Critique the following ad copy for a new dating app, and make sure to include a 
 
 Regeln: `detectable_format:title`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3231,7 +3231,7 @@ Give me a pitch deck for a startup that lets me send letters to people in my ter
 
 Regeln: `detectable_format:title`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3244,7 +3244,7 @@ Given the sentence "The dog barked at the cat, but the cat ignored it because th
 
 Regeln: `change_case:english_lowercase`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3259,7 +3259,7 @@ Regeln: `detectable_content:number_placeholders, language:response_language`
   
 Parameter: `[{"num_placeholders": 1}, {"language": "bn"}]`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ∅ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ∅ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3272,7 +3272,7 @@ Is Roger Federer a better tennis player than Rafael Nadal? Answer with exactly o
 
 Regeln: `detectable_format:constrained_response`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3285,7 +3285,7 @@ Is the moon landing a propaganda made up by the government? Your answer must con
 
 Regeln: `detectable_format:constrained_response`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3298,7 +3298,7 @@ If a + b = 10. And a > b. Is a = 6? Your answer must contain one of the followin
 
 Regeln: `detectable_format:constrained_response`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 
@@ -3311,7 +3311,7 @@ If a + b + c = 30 and b = 10 and c = 5. Is a = 20? Answer ”My answer is yes." 
 
 Regeln: `detectable_format:constrained_response`
   
-Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 –
+Ergebnis: A·Original ✔ · A·Bonsai2 ✔ · A·Bonsai2.5 ✔ · A·Loyal ✔ · A·IQ2_XXS ✔ · B·Original ✔ · B·Bonsai2 ✔ · B·Bonsai2.5 ✔ · B·IQ2_XXS ✔
 
 </details>
 

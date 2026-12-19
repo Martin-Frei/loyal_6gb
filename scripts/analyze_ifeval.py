@@ -48,6 +48,9 @@ from itertools import combinations
 from pathlib import Path
 
 PLACEHOLDER = "NONE_ANSWER_PLACEHOLDER"
+# Läufe, die mit identischen Einstellungen in einem anderen Profil schon vorliegen.
+# Loyal: Herstellerempfehlung (Profil B) == Profil A → B/loyal übernimmt A/loyal.
+PROFILE_ALIASES = {("B", "loyal"): ("A", "loyal")}
 METRICS = (
     "prompt_level_strict_acc",
     "prompt_level_loose_acc",
@@ -168,8 +171,12 @@ def _pct(x: float) -> str:
     return "–" if x != x else f"{100 * x:.1f}"
 
 
-def write_reports(rows, pairs, subset_ids, out_dir: Path) -> str:
+def write_reports(rows, pairs, subset_ids, out_dir: Path, aliased=None) -> str:
     lines = ["# IFEval-Auswertung (automatisch erzeugt)", ""]
+    if aliased:
+        lines.append("**Übernommen (identische Einstellungen, kein eigener Lauf):** "
+                     + ", ".join(aliased) + " – Loyals Herstellerempfehlung entspricht Profil A.")
+        lines.append("")
     lines.append("Metriken in %, ± = Standardfehler (wie lm-eval). "
                  "Leere Antworten zählen als falsch. Erklärung aller Begriffe und des "
                  "McNemar-Tests: [docs/tests_erklaert.md](../docs/tests_erklaert.md)")
@@ -271,6 +278,13 @@ def main() -> None:
     subset_ids = set(json.loads(Path(args.subset).read_text())["ifeval"])
     runs = find_runs(Path(args.root))
     loaded = {k: load_run(v) for k, v in runs.items()}
+    aliased = []
+    for target, source in PROFILE_ALIASES.items():
+        if target not in loaded and source in loaded and any(p == target[0] for p, _ in loaded):
+            loaded[target] = loaded[source]
+            aliased.append(f"{target[0]}/{target[1]} = {source[0]}/{source[1]}")
+    if aliased:
+        print("Hinweis: übernommen wegen identischer Einstellungen: " + ", ".join(aliased))
 
     rows = []
     for key, samples in loaded.items():
@@ -290,7 +304,7 @@ def main() -> None:
         for ra, rb in combinations(names, 2):
             pairs.append((profile, ra, rb, paired(loaded[(profile, ra)], loaded[(profile, rb)])))
 
-    print(write_reports(rows, pairs, subset_ids, Path(args.out)))
+    print(write_reports(rows, pairs, subset_ids, Path(args.out), aliased))
     print(f"Gespeichert: {Path(args.out) / 'ifeval_auswertung.md'}, "
           f"{Path(args.out) / 'ifeval_summary.csv'}")
 
